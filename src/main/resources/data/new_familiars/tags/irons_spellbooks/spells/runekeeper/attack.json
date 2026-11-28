@@ -13,6 +13,7 @@
     {
       "id": "gtbcs_geomancy_plus:dripstone_bolt",
       "required": false
-    }
+    },
+    "discerning_the_eldritch:guardians_gaze"
   ]
 }

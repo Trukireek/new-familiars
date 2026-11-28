@@ -923,6 +923,30 @@
               "uv": {}
             }
           ]
+        },
+        {
+          "name": "armorBipedHead",
+          "parent": "body",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                17,
+                -2.5
+              ],
+              "size": [
+                9,
+                6,
+                5
+              ],
+              "uv": {}
+            }
+          ]
         }
       ]
     }

@@ -31,6 +31,8 @@ import java.util.List;
 
 /** Stormcaller: Wind + Lightning, Area Damage, flying. Requires Wind Spellbooks. */
 public class StormcallerPetEntity extends AbstractFlyingSpellCastingPet {
+    /** Signature spell: cast once per summon, like Alshanex's familiars' signature spells. */
+    public static final String SIGNATURE_SPELL = "somakespells:thunder_cloud";
     public static final String NAME = "stormcaller_pet";
 
     public StormcallerPetEntity(EntityType<? extends AbstractFlyingSpellCastingPet> type, Level level) {
@@ -46,14 +48,21 @@ public class StormcallerPetEntity extends AbstractFlyingSpellCastingPet {
     @Override
     protected WizardAttackGoal createAttackGoal(float min, float max) {
         NFTags.SpellSet s = NFTags.STORMCALLER;
-        return new FlyingWizardAttackGoal(this, 1.0, 40, 60)
+        return new com.newfamiliars.entity.goal.DefensiveFlyingWizardAttackGoal(this, 1.0, 40, 60)
                 .setPreferredHeight(4.0F)
                 .setCombatRanges(5.0F, 7.0F, 10.0F)
                 .setThreatAwarenessRadius(10.0F)
                 .setSpells(PetHelper.attack(s), PetHelper.defense(s), PetHelper.movement(s), PetHelper.support(s))
                 .setIsFlying()
+                .setSingleUseSpell(PetHelper.spell(SIGNATURE_SPELL), 400, 500, 1, 3)
                 .setAllowFleeing(true)
                 .setSpellQuality(min, max);
+    }
+
+    /** Helmet cosmetic slot, like Alshanex's familiars (rendered on the armorBipedHead bone). */
+    @Override
+    public boolean canWearCosmeticHat() {
+        return true;
     }
 
     @Override
@@ -113,7 +122,7 @@ public class StormcallerPetEntity extends AbstractFlyingSpellCastingPet {
 
     @Override
     public List<AbstractSpell> getCompendiumSpells() {
-        return PetHelper.compendiumSpells(NFTags.STORMCALLER);
+        return PetHelper.compendiumSpells(NFTags.STORMCALLER, List.of(PetHelper.spell(SIGNATURE_SPELL)));
     }
 
     @Override

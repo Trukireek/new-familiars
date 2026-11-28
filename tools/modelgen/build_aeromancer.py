@@ -9,7 +9,9 @@ ASSETS = sys.argv[1]          # .../src/main/resources/assets/new_familiars
 REF_ANIMS = sys.argv[2]       # Alshanex animations dir
 PREVIEW = sys.argv[3] if len(sys.argv) > 3 else None
 
-m = aeromancer.build().save(ASSETS)
+m = aeromancer.build()
+m.hat('body', (0, 4, 0), (8, 8, 8))
+m = m.save(ASSETS)
 
 # Animations: Lightning Mage set (flying caster rig), minus its weapon bone, plus scarf ripple.
 ref = A.load(f"{REF_ANIMS}/mage_pet.animation.json")

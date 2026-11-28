@@ -4,6 +4,7 @@
     {
       "id": "gtbcs_geomancy_plus:geo_conductor",
       "required": false
-    }
+    },
+    "somakespells:earthbound"
   ]
 }

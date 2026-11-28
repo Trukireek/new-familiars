@@ -29,6 +29,8 @@ import java.util.List;
 
 /** Volcanist: Fire + Geo, Tank / Area Damage, ground. Requires Geomancy Plus. */
 public class VolcanistPetEntity extends AbstractTerrestrianSpellCastingPet {
+    /** Signature spell: cast once per summon, like Alshanex's familiars' signature spells. */
+    public static final String SIGNATURE_SPELL = "somakespells:eruption";
     public static final String NAME = "volcanist_pet";
     private int regenTimer = 0;
 
@@ -45,10 +47,17 @@ public class VolcanistPetEntity extends AbstractTerrestrianSpellCastingPet {
     @Override
     protected WizardAttackGoal createAttackGoal(float min, float max) {
         NFTags.SpellSet s = NFTags.VOLCANIST;
-        return new WizardAttackGoal(this, 1.25, 50, 75)
+        return new com.newfamiliars.entity.goal.DefensiveWizardAttackGoal(this, 1.25, 50, 75)
                 .setSpells(PetHelper.attack(s), PetHelper.defense(s), PetHelper.movement(s), PetHelper.support(s))
+                .setSingleUseSpell(PetHelper.spell(SIGNATURE_SPELL), 400, 500, 1, 3)
                 .setAllowFleeing(true)
                 .setSpellQuality(min, max);
+    }
+
+    /** Helmet cosmetic slot, like Alshanex's familiars (rendered on the armorBipedHead bone). */
+    @Override
+    public boolean canWearCosmeticHat() {
+        return true;
     }
 
     @Override
@@ -122,7 +131,7 @@ public class VolcanistPetEntity extends AbstractTerrestrianSpellCastingPet {
 
     @Override
     public List<AbstractSpell> getCompendiumSpells() {
-        return PetHelper.compendiumSpells(NFTags.VOLCANIST);
+        return PetHelper.compendiumSpells(NFTags.VOLCANIST, List.of(PetHelper.spell(SIGNATURE_SPELL)));
     }
 
     @Override

@@ -26,6 +26,11 @@ public final class PetHelper {
     /** Same range check every owner-buff ability in Alshanex's Familiars uses (20 blocks horizontally). */
     public static final float OWNER_RANGE_SQR = 400.0F;
 
+    /** A spell from any mod by id, e.g. "somakespells:eruption" (used for signature spells). */
+    public static AbstractSpell spell(String id) {
+        return io.redspace.ironsspellbooks.api.registry.SpellRegistry.getSpell(ResourceLocation.parse(id));
+    }
+
     public static List<AbstractSpell> attack(NFTags.SpellSet set) {
         return HelperMethods.getSpellsFromTag(set.attack());
     }

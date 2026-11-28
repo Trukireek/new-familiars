@@ -50,10 +50,16 @@ public class RimebloodPetEntity extends AbstractTerrestrianSpellCastingPet {
     @Override
     protected WizardAttackGoal createAttackGoal(float min, float max) {
         NFTags.SpellSet s = NFTags.RIMEBLOOD;
-        return new WizardAttackGoal(this, 1.25, 50, 75)
+        return new com.newfamiliars.entity.goal.DefensiveWizardAttackGoal(this, 1.25, 50, 75)
                 .setSpells(PetHelper.attack(s), PetHelper.defense(s), PetHelper.movement(s), PetHelper.support(s))
                 .setAllowFleeing(true)
                 .setSpellQuality(min, max);
+    }
+
+    /** Helmet cosmetic slot, like Alshanex's familiars (rendered on the armorBipedHead bone). */
+    @Override
+    public boolean canWearCosmeticHat() {
+        return true;
     }
 
     @Override

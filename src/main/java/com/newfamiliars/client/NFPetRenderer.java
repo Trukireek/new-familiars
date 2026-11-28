@@ -7,6 +7,7 @@ import io.redspace.ironsspellbooks.player.ClientMagicData;
 import io.redspace.ironsspellbooks.render.SpellRenderingHelper;
 import net.alshanex.familiarslib.entity.AbstractSpellCastingPet;
 import net.alshanex.familiarslib.render.FamiliarColorLayer;
+import net.alshanex.familiarslib.render.FamiliarHatLayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -45,6 +46,7 @@ public class NFPetRenderer<T extends AbstractSpellCastingPet> extends HumanoidRe
         if (hasGlowmask) {
             this.addRenderLayer(new AutoGlowingGeoLayer<>(this));
         }
+        this.addRenderLayer(new FamiliarHatLayer<>(this));
     }
 
     /** Flying-melee familiars hover above their hitbox, like the Dragoon. */

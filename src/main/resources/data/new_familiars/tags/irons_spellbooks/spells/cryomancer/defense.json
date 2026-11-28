@@ -2,9 +2,6 @@
   "replace": false,
   "values": [
     "irons_spellbooks:frostwave",
-    {
-      "id": "wind_spellbooks:almighty_push",
-      "required": false
-    }
+    "irons_spellbooks:gust"
   ]
 }

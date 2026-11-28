@@ -36,17 +36,17 @@ public class NFGameTests {
 
     private static Map<String, Object[]> familiars() {
         Map<String, Object[]> map = new LinkedHashMap<>();
-        map.put("aeromancer", new Object[]{NFEntities.AEROMANCER_PET, 8});
+        map.put("aeromancer", new Object[]{NFEntities.AEROMANCER_PET, 9});
         map.put("geomancer", new Object[]{NFEntities.GEOMANCER_PET, 8});
         map.put("riftwalker", new Object[]{NFEntities.RIFTWALKER_PET, 8});
-        map.put("inquisitor", new Object[]{NFEntities.INQUISITOR_PET, 8});
-        map.put("stormcaller", new Object[]{NFEntities.STORMCALLER_PET, 8});
-        map.put("volcanist", new Object[]{NFEntities.VOLCANIST_PET, 8});
-        map.put("blightweaver", new Object[]{NFEntities.BLIGHTWEAVER_PET, 7});
-        map.put("cryomancer", new Object[]{NFEntities.CRYOMANCER_PET, 8});
-        map.put("soulbinder", new Object[]{NFEntities.SOULBINDER_PET, 8});
+        map.put("inquisitor", new Object[]{NFEntities.INQUISITOR_PET, 9});
+        map.put("stormcaller", new Object[]{NFEntities.STORMCALLER_PET, 9});
+        map.put("volcanist", new Object[]{NFEntities.VOLCANIST_PET, 9});
+        map.put("blightweaver", new Object[]{NFEntities.BLIGHTWEAVER_PET, 8});
+        map.put("cryomancer", new Object[]{NFEntities.CRYOMANCER_PET, 9});
+        map.put("soulbinder", new Object[]{NFEntities.SOULBINDER_PET, 9});
         map.put("runekeeper", new Object[]{NFEntities.RUNEKEEPER_PET, 8});
-        map.put("seraph", new Object[]{NFEntities.SERAPH_PET, 8});
+        map.put("seraph", new Object[]{NFEntities.SERAPH_PET, 9});
         map.put("rimeblood", new Object[]{NFEntities.RIMEBLOOD_PET, 8});
         return map;
     }

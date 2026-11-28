@@ -85,8 +85,62 @@ public class ScreenshotHarness {
         }
         if (stage == 2 && ticks == 300) {
             Screenshot.grab(mc.gameDirectory, "nf_row_close.png", mc.getMainRenderTarget(), c -> NewFamiliarsMod.LOGGER.info("[screens] {}", c.getString()));
+            // helmet check: put a helmet on every familiar (iron armor helmet + a carved pumpkin item hat alternate)
+            MinecraftServer server = mc.getSingleplayerServer();
+            server.execute(() -> {
+                var player = server.getPlayerList().getPlayers().get(0);
+                int i = 0;
+                for (var e : player.serverLevel().getEntitiesOfClass(net.alshanex.familiarslib.entity.AbstractSpellCastingPet.class, player.getBoundingBox().inflate(30))) {
+                    var hat = (i++ % 2 == 0) ? net.minecraft.world.item.Items.IRON_HELMET : net.minecraft.world.item.Items.GOLDEN_HELMET;
+                    if (e.canWearCosmeticHat()) {
+                        e.setCosmetic(net.alshanex.familiarslib.util.familiars.FamiliarCosmeticSlot.HAT, new net.minecraft.world.item.ItemStack(hat));
+                    }
+                }
+            });
         }
-        if (stage == 2 && ticks == 340) {
+        // close-up of each familiar wearing its helmet
+        if (stage == 2 && ticks >= 330 && ticks < 330 + MOBS.size() * 15) {
+            int i = (ticks - 330) / 15, step = (ticks - 330) % 15;
+            int col = i % 7, row = i / 7;
+            double x = (col - 3) * 2.2, z = 6 + row * 3.0;
+            if (step == 0) {
+                run(mc.getSingleplayerServer(), String.format(java.util.Locale.ROOT, "tp @p %.2f -59.3 %.2f 20 12", x + 0.9, z - 2.4));
+            }
+            if (step == 12) {
+                String file = "nf_hat_" + MOBS.get(i).substring(MOBS.get(i).indexOf(':') + 1) + ".png";
+                Screenshot.grab(mc.gameDirectory, file, mc.getMainRenderTarget(), c -> NewFamiliarsMod.LOGGER.info("[screens] {}", c.getString()));
+            }
+        }
+        if (stage == 2 && ticks == 330 + MOBS.size() * 15 + 20) {
+            // Heal check: a Seraph owned by the real player, player hurt and in survival.
+            MinecraftServer server = mc.getSingleplayerServer();
+            run(server, "kill @e[type=!player]");
+            run(server, "tp @p 0 -60 0 0 0");
+            run(server, "gamemode survival @p");
+            run(server, "summon new_familiars:seraph_pet 2 -59 2 {Tags:[\"nf_heal\"],PersistenceRequired:1b}");
+            server.execute(() -> {
+                var player = server.getPlayerList().getPlayers().get(0);
+                for (var e : player.serverLevel().getEntitiesOfClass(com.newfamiliars.entity.SeraphPetEntity.class, player.getBoundingBox().inflate(20))) {
+                    e.setOwnerUUID(player.getUUID());
+                }
+                player.setHealth(6.0F);
+                NewFamiliarsMod.LOGGER.info("[heal] start: player health {}", player.getHealth());
+            });
+            stage = 3;
+            ticks = 0;
+        }
+        if (stage == 3 && ticks % 100 == 0 && ticks > 0) {
+            MinecraftServer server = mc.getSingleplayerServer();
+            int t = ticks;
+            server.execute(() -> {
+                var player = server.getPlayerList().getPlayers().get(0);
+                var seraphs = player.serverLevel().getEntitiesOfClass(com.newfamiliars.entity.SeraphPetEntity.class, player.getBoundingBox().inflate(30));
+                String casts = seraphs.isEmpty() ? "no seraph" : String.valueOf(com.newfamiliars.gametest.CastLog.CASTS.getOrDefault(seraphs.get(0).getUUID(), List.of()));
+                String target = seraphs.isEmpty() ? "-" : String.valueOf(seraphs.get(0).getSupportTarget());
+                NewFamiliarsMod.LOGGER.info("[heal] t={}s player health {}/{} casts={} supportTarget={}", t / 20, player.getHealth(), player.getMaxHealth(), casts, target);
+            });
+        }
+        if (stage == 3 && ticks == 620) {
             NewFamiliarsMod.LOGGER.info("[screens] done");
             mc.stop();
         }

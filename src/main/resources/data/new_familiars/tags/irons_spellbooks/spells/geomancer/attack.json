@@ -12,10 +12,6 @@
     {
       "id": "gtbcs_geomancy_plus:tremor_spike",
       "required": false
-    },
-    {
-      "id": "gtbcs_geomancy_plus:chunker",
-      "required": false
     }
   ]
 }

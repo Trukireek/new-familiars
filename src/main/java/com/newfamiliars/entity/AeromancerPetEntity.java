@@ -32,6 +32,8 @@ import java.util.List;
 
 /** Aeromancer: Wind, Mobility / Crowd Control, flying. Requires Wind Spellbooks. */
 public class AeromancerPetEntity extends AbstractFlyingSpellCastingPet {
+    /** Signature spell: cast once per summon, like Alshanex's familiars' signature spells. */
+    public static final String SIGNATURE_SPELL = "apprenticecodex:fujin";
     public static final String NAME = "aeromancer_pet";
 
     public AeromancerPetEntity(EntityType<? extends AbstractFlyingSpellCastingPet> type, Level level) {
@@ -50,14 +52,21 @@ public class AeromancerPetEntity extends AbstractFlyingSpellCastingPet {
     @Override
     protected WizardAttackGoal createAttackGoal(float min, float max) {
         NFTags.SpellSet s = NFTags.AEROMANCER;
-        return new FlyingWizardAttackGoal(this, 1.0, 40, 60)
+        return new com.newfamiliars.entity.goal.DefensiveFlyingWizardAttackGoal(this, 1.0, 40, 60)
                 .setPreferredHeight(4.0F)
                 .setCombatRanges(4.0F, 6.0F, 10.0F)
                 .setThreatAwarenessRadius(10.0F)
                 .setSpells(PetHelper.attack(s), PetHelper.defense(s), PetHelper.movement(s), PetHelper.support(s))
                 .setIsFlying()
+                .setSingleUseSpell(PetHelper.spell(SIGNATURE_SPELL), 400, 500, 1, 3)
                 .setAllowFleeing(true)
                 .setSpellQuality(min, max);
+    }
+
+    /** Helmet cosmetic slot, like Alshanex's familiars (rendered on the armorBipedHead bone). */
+    @Override
+    public boolean canWearCosmeticHat() {
+        return true;
     }
 
     @Override
@@ -117,7 +126,7 @@ public class AeromancerPetEntity extends AbstractFlyingSpellCastingPet {
 
     @Override
     public List<AbstractSpell> getCompendiumSpells() {
-        return PetHelper.compendiumSpells(NFTags.AEROMANCER);
+        return PetHelper.compendiumSpells(NFTags.AEROMANCER, List.of(PetHelper.spell(SIGNATURE_SPELL)));
     }
 
     @Override

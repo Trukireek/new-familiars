@@ -34,6 +34,8 @@ import java.util.List;
 
 /** Inquisitor: Fire + Holy, Offensive Support, ground. */
 public class InquisitorPetEntity extends AbstractTerrestrianSpellCastingPet {
+    /** Signature spell: cast once per summon, like Alshanex's familiars' signature spells. */
+    public static final String SIGNATURE_SPELL = "somakespells:incinerator_judgment";
     public static final String NAME = "inquisitor_pet";
 
     public InquisitorPetEntity(EntityType<? extends AbstractTerrestrianSpellCastingPet> type, Level level) {
@@ -52,10 +54,17 @@ public class InquisitorPetEntity extends AbstractTerrestrianSpellCastingPet {
     @Override
     protected WizardAttackGoal createAttackGoal(float min, float max) {
         NFTags.SpellSet s = NFTags.INQUISITOR;
-        return new WizardAttackGoal(this, 1.25, 50, 75)
+        return new com.newfamiliars.entity.goal.DefensiveWizardAttackGoal(this, 1.25, 50, 75)
                 .setSpells(PetHelper.attack(s), PetHelper.defense(s), PetHelper.movement(s), PetHelper.support(s))
+                .setSingleUseSpell(PetHelper.spell(SIGNATURE_SPELL), 400, 500, 1, 3)
                 .setAllowFleeing(true)
                 .setSpellQuality(min, max);
+    }
+
+    /** Helmet cosmetic slot, like Alshanex's familiars (rendered on the armorBipedHead bone). */
+    @Override
+    public boolean canWearCosmeticHat() {
+        return true;
     }
 
     @Override
@@ -116,7 +125,7 @@ public class InquisitorPetEntity extends AbstractTerrestrianSpellCastingPet {
 
     @Override
     public List<AbstractSpell> getCompendiumSpells() {
-        return PetHelper.compendiumSpells(NFTags.INQUISITOR);
+        return PetHelper.compendiumSpells(NFTags.INQUISITOR, List.of(PetHelper.spell(SIGNATURE_SPELL)));
     }
 
     @Override

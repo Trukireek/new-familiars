@@ -41,6 +41,8 @@ import java.util.List;
 
 /** Seraph: Holy + Wind, Healing / Mobility, flying. Requires Wind Spellbooks. Uses the Cleric's healing/buffing support setup. */
 public class SeraphPetEntity extends AbstractFlyingSpellCastingPet implements SupportMob {
+    /** Signature spell: cast once per summon, like Alshanex's familiars' signature spells. */
+    public static final String SIGNATURE_SPELL = "somakespells:sovereign_armory";
     public static final String NAME = "seraph_pet";
     public GoalSelector supportTargetSelector;
     LivingEntity supportTarget;
@@ -68,14 +70,21 @@ public class SeraphPetEntity extends AbstractFlyingSpellCastingPet implements Su
     @Override
     protected WizardAttackGoal createAttackGoal(float min, float max) {
         NFTags.SpellSet s = NFTags.SERAPH;
-        return new FlyingWizardAttackGoal(this, 1.0, 50, 75)
+        return new com.newfamiliars.entity.goal.DefensiveFlyingWizardAttackGoal(this, 1.0, 50, 75)
                 .setPreferredHeight(4.0F)
                 .setCombatRanges(5.0F, 7.0F, 10.0F)
                 .setThreatAwarenessRadius(10.0F)
                 .setSpells(PetHelper.attack(s), PetHelper.defense(s), PetHelper.movement(s), PetHelper.support(s))
                 .setIsFlying()
+                .setSingleUseSpell(PetHelper.spell(SIGNATURE_SPELL), 400, 500, 1, 3)
                 .setAllowFleeing(true)
                 .setSpellQuality(min, max);
+    }
+
+    /** Helmet cosmetic slot, like Alshanex's familiars (rendered on the armorBipedHead bone). */
+    @Override
+    public boolean canWearCosmeticHat() {
+        return true;
     }
 
     @Override
@@ -161,9 +170,9 @@ public class SeraphPetEntity extends AbstractFlyingSpellCastingPet implements Su
 
     @Override
     public List<AbstractSpell> getCompendiumSpells() {
-        return PetHelper.compendiumSpells(NFTags.SERAPH, java.util.stream.Stream.concat(
+        return PetHelper.compendiumSpells(NFTags.SERAPH, java.util.stream.Stream.concat(java.util.stream.Stream.concat(
                 HelperMethods.getSpellsFromTag(NFTags.SERAPH_HEALING).stream(),
-                HelperMethods.getSpellsFromTag(NFTags.SERAPH_BUFFING).stream()).toList());
+                HelperMethods.getSpellsFromTag(NFTags.SERAPH_BUFFING).stream()), java.util.stream.Stream.of(PetHelper.spell(SIGNATURE_SPELL))).toList());
     }
 
     @Override

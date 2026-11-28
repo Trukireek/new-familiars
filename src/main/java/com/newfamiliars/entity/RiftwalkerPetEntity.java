@@ -59,7 +59,7 @@ public class RiftwalkerPetEntity extends AbstractFlyingMeleeSpellCastingPet {
     @Override
     protected WizardAttackGoal createAttackGoal(float min, float max) {
         NFTags.SpellSet s = NFTags.RIFTWALKER;
-        return new FlyingSkirmisherAttackGoal<>(this, 1.25F, 40, 50)
+        return new com.newfamiliars.entity.goal.DefensiveSkirmisherAttackGoal<>(this, 1.25F, 40, 50)
                 .setGapCloserSpell(SpellRegistry.SHADOW_SLASH.get(), (int) max)
                 .setGapCloserDistance(3.0)
                 .setPreferredDistance(6.0F)
@@ -77,6 +77,12 @@ public class RiftwalkerPetEntity extends AbstractFlyingMeleeSpellCastingPet {
                 .setSpells(PetHelper.attack(s), PetHelper.defense(s), PetHelper.movement(s), PetHelper.support(s))
                 .setIsFlying()
                 .setSpellQuality(min, max);
+    }
+
+    /** Helmet cosmetic slot, like Alshanex's familiars (rendered on the armorBipedHead bone). */
+    @Override
+    public boolean canWearCosmeticHat() {
+        return true;
     }
 
     @Override

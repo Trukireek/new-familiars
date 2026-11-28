@@ -14,6 +14,16 @@ GROUND = {'body', 'left_leg', 'right_leg', 'left_arm', 'right_arm'}
 FLYING = {'body', 'left_arm', 'right_arm'}
 MELEE = {'body', 'left_leg', 'right_leg', 'left_arm', 'right_arm'}
 
+# helmet slot per familiar: (parent bone, head bottom-centre pivot, head size)
+HATS = {
+    'geomancer_pet': ('body', (0, 3, 0), (11, 9, 10)), 'riftwalker_pet': ('body', (0, 5, 0), (7, 8, 7)),
+    'inquisitor_pet': ('body', (0, 3, 0), (9, 9, 9)), 'stormcaller_pet': ('body', (0, 8.5, 0), (8, 6, 8)),
+    'volcanist_pet': ('body', (0, 10.5, -1), (6, 4, 6)), 'blightweaver_pet': ('cap', (-0.5, 13, 0), (7, 4, 7)),
+    'cryomancer_pet': ('body', (0, 5, 0), (7, 8, 7)), 'soulbinder_pet': ('body', (0, 8, 0), (8, 8, 8)),
+    'runekeeper_pet': ('body', (0, 17, 0), (9, 6, 5)), 'seraph_pet': ('body', (0, 6, 0), (8, 7, 8)),
+    'rimeblood_pet': ('body', (0, 9, 0), (6, 6, 6)),
+}
+
 RIG = {
     'geomancer_pet': ('scorcher_pet', GROUND), 'inquisitor_pet': ('scorcher_pet', GROUND),
     'volcanist_pet': ('scorcher_pet', GROUND), 'blightweaver_pet': ('scorcher_pet', GROUND),
@@ -33,7 +43,23 @@ def spin(L, axis=1, turns=1):
     return {'0': {'vector': v0}, str(L): {'vector': v1}}
 
 
+def calm_ground_arms(an):
+    """The Scorcher's walk swings both arms ~110 degrees back (booster run) while its idle keeps them down, and
+    familiars switch idle<->walk with no blending, so anything held in the hand jumped. Ground familiars keep the
+    Scorcher's body/leg motion but get matching, gentle arm swings in idle and walk."""
+    import math
+    for a, amp in (('idle', 4), ('walk', 18)):
+        anim = an['animations'].get(a)
+        if not anim:
+            continue
+        L = float(anim.get('animation_length', 1.0))
+        for bone, phase in (('left_arm', 0.0), ('right_arm', math.pi)):
+            anim['bones'][bone] = {'rotation': A.wave(L, (amp, 0, 0), phase=phase)}
+
+
 def extras(name, an):
+    if RIG.get(name, (None,))[0] == 'scorcher_pet':
+        calm_ground_arms(an)
     for a in an['animations']:
         L = A.anim_length(an, a)
         if a == 'spawn':
@@ -67,7 +93,10 @@ def extras(name, an):
 os.makedirs(f"{ASSETS}/animations", exist_ok=True)
 models = {}
 for name, builder in roster.ALL.items():
-    m = builder().save(ASSETS)
+    m = builder()
+    if name in HATS:
+        m.hat(*HATS[name])
+    m = m.save(ASSETS)
     models[name] = m
     if name == 'runekeeper_effigy':
         A.save({'format_version': '1.8.0', 'animations': {'idle': {'loop': True, 'animation_length': 1, 'bones': {}}}},

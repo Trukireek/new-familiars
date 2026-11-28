@@ -51,6 +51,10 @@ class Face:
                 self.gen.layer(layer).putpixel((self.u + x, self.v + y), (0, 0, 0, 0))
 
 
+# bones whose cubes are never drawn: the hitbox, and the helmet anchor FamiliarsLib's FamiliarHatLayer reads
+UNPAINTED = ('hitbox', 'armorBipedHead')
+
+
 class Cube:
     def __init__(self, origin, size, painter, layer='base', rotation=None, pivot=None, inflate=0.0, mirror=False):
         self.origin, self.size, self.painter, self.layer = origin, size, painter, layer
@@ -86,6 +90,14 @@ class Model:
         self.by_name[bone].cubes.append(c)
         return c
 
+    def hat(self, parent, pivot, size):
+        """Cosmetic helmet slot like Alshanex's familiars: an undrawn bone whose pivot is the bottom-centre of the
+        head and whose cube size is the head size (GeckoLib scales the vanilla helmet to it)."""
+        self.bone('armorBipedHead', parent, pivot)
+        x, y, z = pivot
+        w, h, d = size
+        self.cube('armorBipedHead', (x - w / 2, y, z - d / 2), size, None)
+
     def layer(self, name):
         if name not in self.layers:
             self.layers[name] = Image.new('RGBA', (TEX, TEX), (0, 0, 0, 0))
@@ -95,7 +107,7 @@ class Model:
     # ---- UV packing (shelf packer over box-UV islands) --------------------------------------
     def _pack(self):
         """First-fit packing of box-UV islands on an occupancy grid (largest first)."""
-        cubes = [c for b in self.bones for c in b.cubes if b.name != 'hitbox']
+        cubes = [c for b in self.bones for c in b.cubes if b.name not in UNPAINTED]
         islands = []
         for c in cubes:
             w, h, d = (max(0, round(s)) for s in c.size)
@@ -145,7 +157,7 @@ class Model:
         self._pack()
         for b in self.bones:
             for c in b.cubes:
-                if b.name == 'hitbox':
+                if b.name in UNPAINTED:
                     continue
                 for fname, (u, v, w, h) in self._faces(c).items():
                     if w and h:
@@ -169,7 +181,7 @@ class Model:
                     jc['rotation'] = c.rotation
                 if c.inflate:
                     jc['inflate'] = c.inflate
-                if b.name == 'hitbox':
+                if b.name in UNPAINTED:
                     jc['uv'] = {}
                 else:
                     uv = {}

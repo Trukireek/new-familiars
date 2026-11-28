@@ -47,6 +47,7 @@ neoForge {
             sourceSet = sourceSets.gametest
             // -Pscreens: create a test world, line up every familiar, take screenshots, quit
             systemProperty 'new_familiars.screenshot', project.hasProperty('screens') ? 'true' : 'false'
+            programArguments.addAll('--mixin.config', 'new_familiars.test.mixins.json')
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
         server {
@@ -60,6 +61,9 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             // -PcastingTests adds the 2-minute combat casting report
             systemProperty 'new_familiars.castingTests', project.hasProperty('castingTests') ? 'true' : 'false'
+            // -PspellProbe: cast every spell from the other spell mods once and report errors
+            systemProperty 'new_familiars.spellProbe', project.hasProperty('spellProbe') ? 'true' : 'false'
+            systemProperty 'new_familiars.probeSkip', project.findProperty('probeSkip') ?: ''
             // test-only mixin that records every spell a mob starts casting
             programArguments.addAll('--mixin.config', 'new_familiars.test.mixins.json')
         }
@@ -103,6 +107,12 @@ dependencies {
         runtimeOnly files('libs/discerning_the_eldritch-1.4.6-1.21.jar')
         runtimeOnly files('libs/aces_spell_utils-1.2.7.5-1.21.1.jar')
         runtimeOnly files('libs/azurelib-neo-1.21.1-3.2.0.jar')
+    }
+
+    // Other spell mods from the server (Hazen N' Stuff, Somake, Apprentice Codex + their libraries), present only to
+    // test compatibility. Pass -PnoExtra to leave them out.
+    if (!project.hasProperty('noExtra')) {
+        runtimeOnly fileTree(dir: 'libs/extra', include: '*.jar')
     }
 
     // Pass -PnoWind / -PnoGeo to test without an optional mod.

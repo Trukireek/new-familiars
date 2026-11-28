@@ -58,6 +58,66 @@ public class NFCastingTests {
         return all.stream().distinct().toList();
     }
 
+    private static long defenseCasts(NFTags.SpellSet set, List<String> log) {
+        List<String> defense = HelperMethods.getSpellsFromTag(set.defense()).stream().map(sp -> sp.getSpellResource().toString()).toList();
+        return log.stream().filter(defense::contains).count();
+    }
+
+    /** Flyers vs a tanky zombie standing under them for 2 minutes: checks they defend against close attackers. */
+    @GameTestGenerator
+    @SuppressWarnings("unchecked")
+    public static List<TestFunction> meleeDefenseTests() {
+        Map<String, Object[]> map = new LinkedHashMap<>();
+        map.put("aeromancer", new Object[]{NFEntities.AEROMANCER_PET, NFTags.AEROMANCER});
+        map.put("stormcaller", new Object[]{NFEntities.STORMCALLER_PET, NFTags.STORMCALLER});
+        map.put("cryomancer", new Object[]{NFEntities.CRYOMANCER_PET, NFTags.CRYOMANCER});
+        map.put("seraph", new Object[]{NFEntities.SERAPH_PET, NFTags.SERAPH});
+        List<TestFunction> tests = new ArrayList<>();
+        map.forEach((name, data) -> {
+            Supplier<? extends EntityType<? extends AbstractSpellCastingPet>> type = (Supplier<? extends EntityType<? extends AbstractSpellCastingPet>>) data[0];
+            NFTags.SpellSet set = (NFTags.SpellSet) data[1];
+            if (type == null) {
+                return;
+            }
+            tests.add(new TestFunction("new_familiars_melee", "new_familiars.melee_" + name, NewFamiliarsMod.MODID + ":arena",
+                    2500, 0L, true, helper -> {
+                AbstractSpellCastingPet pet = helper.spawn(type.get(), new BlockPos(9, 2, 9));
+                net.minecraft.world.entity.monster.Zombie[] z = new net.minecraft.world.entity.monster.Zombie[1];
+                Runnable spawnZombie = () -> {
+                    var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(9, 2, 11));
+                    zombie.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(new AttributeModifier(
+                            ResourceLocation.fromNamespaceAndPath(NewFamiliarsMod.MODID, "test_hp"), 2000, AttributeModifier.Operation.ADD_VALUE));
+                    zombie.setHealth(zombie.getMaxHealth());
+                    zombie.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100000, 4));
+                    zombie.setPersistenceRequired();
+                    z[0] = zombie;
+                };
+                spawnZombie.run();
+                helper.onEachTick(() -> {
+                    if (z[0] == null || !z[0].isAlive()) {
+                        spawnZombie.run();
+                    }
+                    if (pet.isAlive()) {
+                        if (pet.getTarget() != z[0]) {
+                            pet.setTarget(z[0]);
+                        }
+                        z[0].setTarget(pet);
+                        if (pet.getHealth() < pet.getMaxHealth() * 0.3F) {
+                            pet.heal(pet.getMaxHealth());
+                        }
+                    }
+                });
+                helper.runAfterDelay(2400, () -> {
+                    List<String> log = CastLog.CASTS.getOrDefault(pet.getUUID(), List.of());
+                    NewFamiliarsMod.LOGGER.info("[melee] {}: {} casts, {} defense | spells={}", name, log.size(), defenseCasts(set, log),
+                            log.stream().distinct().toList());
+                    helper.succeed();
+                });
+            }));
+        });
+        return tests;
+    }
+
     @GameTestGenerator
     @SuppressWarnings("unchecked")
     public static List<TestFunction> castingTests() {
@@ -124,8 +184,8 @@ public class NFCastingTests {
                             .map(sp -> sp.getSpellResource().toString()).toList();
                     List<String> missing = expected.stream().filter(e -> !cast.contains(e)).toList();
                     List<String> extra = cast.stream().filter(c -> !expected.contains(c)).toList();
-                    NewFamiliarsMod.LOGGER.info("[casting] {}: {} casts, used {}/{} spells | never cast={} | failed pre-cast checks={} | other={} | alive={} target={} goals={}",
-                            name, casts[0], expected.size() - missing.size(), expected.size(), missing,
+                    NewFamiliarsMod.LOGGER.info("[casting] {}: {} casts ({} defense), used {}/{} spells | never cast={} | failed pre-cast checks={} | other={} | alive={} target={} goals={}",
+                            name, casts[0], defenseCasts(set, log), expected.size() - missing.size(), expected.size(), missing,
                             rejected.stream().distinct().toList(), extra, pet.isAlive(), pet.getTarget() == null ? null : pet.getTarget().getType(), goals);
                     helper.succeed();
                 });

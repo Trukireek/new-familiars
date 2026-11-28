@@ -29,6 +29,8 @@ import java.util.List;
 
 /** Soulbinder: Blood + Eldritch, Lifesteal / Control, ground. Obtained by using an Echo Shard on a tamed Necromancer. */
 public class SoulbinderPetEntity extends AbstractTerrestrianSpellCastingPet {
+    /** Signature spell: cast once per summon, like Alshanex's familiars' signature spells. */
+    public static final String SIGNATURE_SPELL = "somakespells:crimson_marionette";
     public static final String NAME = "soulbinder_pet";
 
     public SoulbinderPetEntity(EntityType<? extends AbstractTerrestrianSpellCastingPet> type, Level level) {
@@ -48,10 +50,17 @@ public class SoulbinderPetEntity extends AbstractTerrestrianSpellCastingPet {
     @Override
     protected WizardAttackGoal createAttackGoal(float min, float max) {
         NFTags.SpellSet s = NFTags.SOULBINDER;
-        return new WizardAttackGoal(this, 1.0, 60, 100)
+        return new com.newfamiliars.entity.goal.DefensiveWizardAttackGoal(this, 1.0, 60, 100)
                 .setSpells(PetHelper.attack(s), PetHelper.defense(s), PetHelper.movement(s), PetHelper.support(s))
+                .setSingleUseSpell(PetHelper.spell(SIGNATURE_SPELL), 400, 500, 1, 3)
                 .setAllowFleeing(true)
                 .setSpellQuality(min, max);
+    }
+
+    /** Helmet cosmetic slot, like Alshanex's familiars (rendered on the armorBipedHead bone). */
+    @Override
+    public boolean canWearCosmeticHat() {
+        return true;
     }
 
     @Override
@@ -93,7 +102,7 @@ public class SoulbinderPetEntity extends AbstractTerrestrianSpellCastingPet {
 
     @Override
     public List<AbstractSpell> getCompendiumSpells() {
-        return PetHelper.compendiumSpells(NFTags.SOULBINDER);
+        return PetHelper.compendiumSpells(NFTags.SOULBINDER, List.of(PetHelper.spell(SIGNATURE_SPELL)));
     }
 
     @Override

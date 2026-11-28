@@ -1,10 +1,7 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "wind_spellbooks:almighty_push",
-      "required": false
-    },
-    "irons_spellbooks:shockwave"
+    "irons_spellbooks:shockwave",
+    "irons_spellbooks:gust"
   ]
 }
