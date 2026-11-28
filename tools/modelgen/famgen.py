@@ -212,6 +212,10 @@ class Model:
             img = self.layers[name]
             img.save(f"{assets_dir}/textures/entity/layers/{self.name}_{name}_layer.png")
             to_bw(img).save(f"{assets_dir}/textures/entity/layers/{self.name}_{name}_layer_bw.png")
+            # Glowing layers (FamiliarColorLayer.glowing()) need a matching _glowmask for GeckoLib's emissive pass;
+            # without one the pass draws the whole model black. Same file pairs as Alshanex's eye layers.
+            img.save(f"{assets_dir}/textures/entity/layers/{self.name}_{name}_layer_glowmask.png")
+            to_bw(img).save(f"{assets_dir}/textures/entity/layers/{self.name}_{name}_layer_bw_glowmask.png")
         return self
 
     def composite(self, tints=None):

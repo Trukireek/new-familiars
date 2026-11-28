@@ -111,6 +111,14 @@ public class SeraphPetEntity extends AbstractFlyingSpellCastingPet implements Su
     @Override
     public void tick() {
         super.tick();
+        // The heal target is only set when tamed/hatched and isn't saved, so it is lost after the familiar is
+        // stored and re-summoned or the world reloads. Fall back to the owner so healing keeps working.
+        if (!this.level().isClientSide && this.tickCount % 20 == 0) {
+            LivingEntity owner = this.getSummoner();
+            if (owner != null && (this.supportTarget == null || !this.supportTarget.isAlive() || this.supportTarget.level() != this.level())) {
+                this.setSupportTarget(owner);
+            }
+        }
         // Blessed Wings: Dragoon's Dragon Heart.
         if (!this.level().isClientSide && this.isAlive()) {
             this.regenTimer++;

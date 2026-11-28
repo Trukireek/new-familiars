@@ -12,7 +12,7 @@ ASSETS, REF, PREVIEW = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) >
 
 GROUND = {'body', 'left_leg', 'right_leg', 'left_arm', 'right_arm'}
 FLYING = {'body', 'left_arm', 'right_arm'}
-MELEE = {'body', 'left_leg', 'right_leg', 'left_arm', 'right_arm', 'left_weapon'}
+MELEE = {'body', 'left_leg', 'right_leg', 'left_arm', 'right_arm'}
 
 RIG = {
     'geomancer_pet': ('scorcher_pet', GROUND), 'inquisitor_pet': ('scorcher_pet', GROUND),

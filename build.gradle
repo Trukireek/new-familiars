@@ -44,6 +44,9 @@ neoForge {
     runs {
         client {
             client()
+            sourceSet = sourceSets.gametest
+            // -Pscreens: create a test world, line up every familiar, take screenshots, quit
+            systemProperty 'new_familiars.screenshot', project.hasProperty('screens') ? 'true' : 'false'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
         server {

@@ -20,7 +20,6 @@ import net.minecraft.world.entity.monster.Skeleton;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
-import net.neoforged.neoforge.gametest.GameTestHolder;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -35,7 +34,7 @@ import java.util.function.Supplier;
  * Logs which of its tagged spells it actually cast. Report-only: never fails on spell coverage.
  * Run with -Dnew_familiars.castingTests=true (see build.gradle gameTestServer run).
  */
-@GameTestHolder(NewFamiliarsMod.MODID)
+// Not @GameTestHolder: NeoForge auto-registers those; this class is registered only with -PcastingTests.
 @EventBusSubscriber(modid = NewFamiliarsMod.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class NFCastingTests {
     private static final int DURATION = 7200;
