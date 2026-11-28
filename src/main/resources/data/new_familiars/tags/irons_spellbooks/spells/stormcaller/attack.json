@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "wind_spellbooks:tornado",
+      "required": false
+    },
+    {
+      "id": "wind_spellbooks:aeropic",
+      "required": false
+    },
+    "irons_spellbooks:chain_lightning",
+    "irons_spellbooks:ball_lightning"
+  ]
+}

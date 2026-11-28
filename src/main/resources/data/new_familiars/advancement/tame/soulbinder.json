@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:soulbinder_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_soulbinder"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_soulbinder.desc"
+    }
+  },
+  "criteria": {
+    "tame_soulbinder": {
+      "trigger": "new_familiars:soulbinder_taming"
+    }
+  }
+}

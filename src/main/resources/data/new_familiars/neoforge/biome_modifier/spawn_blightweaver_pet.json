@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#new_familiars:blightweaver_pet_spawns_in",
+  "spawners": {
+    "type": "new_familiars:blightweaver_pet",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 1
+  }
+}

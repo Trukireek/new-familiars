@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "irons_spellbooks:poison_splash",
+    "irons_spellbooks:poison_breath",
+    "irons_spellbooks:acid_orb",
+    "irons_spellbooks:sculk_tentacles",
+    "irons_spellbooks:eldritch_blast"
+  ]
+}

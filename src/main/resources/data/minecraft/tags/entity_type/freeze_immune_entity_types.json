@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "new_familiars:cryomancer_pet",
+      "required": false
+    }
+  ]
+}

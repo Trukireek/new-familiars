@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "biome": "minecraft:swamp",
+      "vines": "#4F7A3A",
+      "mushrooms": "#B3302A"
+    },
+    {
+      "biome": "minecraft:mangrove_swamp",
+      "vines": "#6B4A2E",
+      "mushrooms": "#E0782A"
+    },
+    {
+      "biome": "minecraft:dark_forest",
+      "vines": "#2E5A2A",
+      "mushrooms": "#5C4129"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "wind_spellbooks"
+    }
+  ],
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:aeromancer_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_aeromancer"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_aeromancer.desc"
+    }
+  },
+  "criteria": {
+    "tame_aeromancer": {
+      "trigger": "new_familiars:aeromancer_taming"
+    }
+  }
+}

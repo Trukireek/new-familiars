@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "wind_spellbooks"
+    }
+  ],
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:seraph_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_seraph"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_seraph.desc"
+    }
+  },
+  "criteria": {
+    "tame_seraph": {
+      "trigger": "new_familiars:seraph_taming"
+    }
+  }
+}

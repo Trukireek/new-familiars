@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "biome": "minecraft:windswept_hills",
+      "robe": "#A8C8A0",
+      "scarf": "#A8C8A0"
+    },
+    {
+      "biome": "minecraft:windswept_savanna",
+      "robe": "#D8C27A",
+      "scarf": "#D8C27A"
+    },
+    {
+      "biome": "minecraft:windswept_forest",
+      "robe": "#3E6B3A",
+      "scarf": "#3E6B3A"
+    },
+    {
+      "biome": "minecraft:windswept_gravelly_hills",
+      "robe": "#6B7480",
+      "scarf": "#6B7480"
+    }
+  ]
+}

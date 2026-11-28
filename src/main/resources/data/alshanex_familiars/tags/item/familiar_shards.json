@@ -1,0 +1,53 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "new_familiars:aeromancer_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:geomancer_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:riftwalker_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:inquisitor_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:stormcaller_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:volcanist_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:blightweaver_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:cryomancer_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:soulbinder_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:runekeeper_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:seraph_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:rimeblood_shard",
+      "required": false
+    }
+  ]
+}

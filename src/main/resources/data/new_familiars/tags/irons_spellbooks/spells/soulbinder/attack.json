@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "irons_spellbooks:devour",
+    "irons_spellbooks:ray_of_siphoning",
+    "irons_spellbooks:blood_needles",
+    "irons_spellbooks:sonic_boom",
+    "irons_spellbooks:eldritch_blast",
+    "irons_spellbooks:sculk_tentacles"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "entries": [
+    {
+      "biome": "minecraft:end_barrens",
+      "arcs": "#9B59FF"
+    },
+    {
+      "biome": "minecraft:small_end_islands",
+      "arcs": "#F2F2FF"
+    }
+  ]
+}

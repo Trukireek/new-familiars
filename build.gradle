@@ -1,0 +1,141 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// Dev-only smoke tests (not packaged in the mod jar)
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+configurations {
+    gametestImplementation.extendsFrom implementation
+    gametestCompileOnly.extendsFrom compileOnly
+    gametestRuntimeOnly.extendsFrom runtimeOnly
+}
+
+repositories {
+    mavenLocal()
+    maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+    maven { url = 'https://maven.theillusivec4.top/' }
+    flatDir { dirs 'libs' }
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        gameTestServer {
+            type = "gameTestServer"
+            sourceSet = sourceSets.gametest
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // -PcastingTests adds the 2-minute combat casting report
+            systemProperty 'new_familiars.castingTests', project.hasProperty('castingTests') ? 'true' : 'false'
+            // test-only mixin that records every spell a mob starts casting
+            programArguments.addAll('--mixin.config', 'new_familiars.test.mixins.json')
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
+        }
+    }
+}
+
+neoForge.addModdingDependenciesTo(sourceSets.gametest)
+
+dependencies {
+    implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    implementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+
+    // Required mods (supplied jars in libs/)
+    implementation files('libs/irons_spellbooks-1.21.1-3.16.4.jar')
+    implementation files('libs/familiarslib-1.21.1-2.1.jar')
+    implementation files('libs/alshanex_familiars-1.21.1_v5.1.jar')
+
+    // Optional mods: only needed at compile time; referenced by id at runtime.
+    compileOnly files('libs/wind_spellbooks-1.0.5.jar')
+    compileOnly files('libs/gtbcs_geomancy_plus-1.1.0.jar')
+    compileOnly files('libs/gtbcs_spell_lib-2.2.0-1.21.1.jar')
+
+    // Runtime-only libraries Iron's Spellbooks needs (for dev runs)
+    runtimeOnly files('libs/player-animation-lib-forge-2.0.4+1.21.1.jar')
+    runtimeOnly files('libs/irons_lib-1.21.1-2.2.0.jar')
+
+    // Discerning the Eldritch + its libraries (not a dependency of this mod; present to test compatibility).
+    // Pass -PnoDte to leave it out.
+    if (!project.hasProperty('noDte')) {
+        runtimeOnly files('libs/discerning_the_eldritch-1.4.6-1.21.jar')
+        runtimeOnly files('libs/aces_spell_utils-1.2.7.5-1.21.1.jar')
+        runtimeOnly files('libs/azurelib-neo-1.21.1-3.2.0.jar')
+    }
+
+    // Pass -PnoWind / -PnoGeo to test without an optional mod.
+    if (!project.hasProperty('noWind')) {
+        runtimeOnly files('libs/wind_spellbooks-1.0.5.jar')
+    }
+    if (!project.hasProperty('noGeo')) {
+        // Geomancy Plus also needs Mowzie's Mobs at runtime.
+        runtimeOnly files('libs/mowziesmobs-1.21.1-1.8.2.jar')
+        runtimeOnly files('libs/gtbcs_geomancy_plus-1.1.0.jar')
+        runtimeOnly files('libs/gtbcs_spell_lib-2.2.0-1.21.1.jar')
+    }
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

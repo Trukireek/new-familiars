@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "irons_spellbooks:magma_bomb",
+    "irons_spellbooks:fireball",
+    "irons_spellbooks:blaze_storm",
+    {
+      "id": "gtbcs_geomancy_plus:fissure",
+      "required": false
+    },
+    {
+      "id": "gtbcs_geomancy_plus:eroding_boulder",
+      "required": false
+    }
+  ]
+}

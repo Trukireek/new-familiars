@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "wind_spellbooks:almighty_push",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "gtbcs_geomancy_plus:tremor_step",
+      "required": false
+    }
+  ]
+}

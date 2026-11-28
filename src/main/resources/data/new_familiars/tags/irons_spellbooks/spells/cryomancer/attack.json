@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "wind_spellbooks:tornado",
+      "required": false
+    },
+    {
+      "id": "wind_spellbooks:wind_blade",
+      "required": false
+    },
+    "irons_spellbooks:cone_of_cold",
+    "irons_spellbooks:ice_spikes"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "gtbcs_geomancy_plus"
+    }
+  ],
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:runekeeper_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_runekeeper"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_runekeeper.desc"
+    }
+  },
+  "criteria": {
+    "tame_runekeeper": {
+      "trigger": "new_familiars:runekeeper_taming"
+    }
+  }
+}

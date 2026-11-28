@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:rimeblood_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_rimeblood"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_rimeblood.desc"
+    }
+  },
+  "criteria": {
+    "tame_rimeblood": {
+      "trigger": "new_familiars:rimeblood_taming"
+    }
+  }
+}

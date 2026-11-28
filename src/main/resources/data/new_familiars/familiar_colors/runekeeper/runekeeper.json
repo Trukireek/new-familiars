@@ -1,0 +1,32 @@
+{
+  "entries": [
+    {
+      "biome": "minecraft:taiga",
+      "rune_glow": "#FFB347"
+    },
+    {
+      "biome": "minecraft:old_growth_pine_taiga",
+      "rune_glow": "#FFB347"
+    },
+    {
+      "biome": "minecraft:old_growth_spruce_taiga",
+      "rune_glow": "#FFB347"
+    },
+    {
+      "biome": "minecraft:snowy_taiga",
+      "rune_glow": "#3FE0E0"
+    },
+    {
+      "biome": "minecraft:jungle",
+      "rune_glow": "#4CD964"
+    },
+    {
+      "biome": "minecraft:birch_forest",
+      "rune_glow": "#F5F5F5"
+    },
+    {
+      "biome": "minecraft:old_growth_birch_forest",
+      "rune_glow": "#F5F5F5"
+    }
+  ]
+}

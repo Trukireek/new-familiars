@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "gtbcs_geomancy_plus"
+    }
+  ],
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:geomancer_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_geomancer"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_geomancer.desc"
+    }
+  },
+  "criteria": {
+    "tame_geomancer": {
+      "trigger": "new_familiars:geomancer_taming"
+    }
+  }
+}

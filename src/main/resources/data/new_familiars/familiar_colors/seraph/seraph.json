@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "biome": "minecraft:meadow",
+      "robe": "#E8C15A",
+      "wings": "#FFFFFF"
+    },
+    {
+      "biome": "minecraft:cherry_grove",
+      "robe": "#F4A7C8",
+      "wings": "#E8C15A"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "wind_spellbooks"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "#new_familiars:aeromancer_pet_spawns_in",
+  "spawners": {
+    "type": "new_familiars:aeromancer_pet",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 1
+  }
+}

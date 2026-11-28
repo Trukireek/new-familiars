@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:riftwalker_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_riftwalker"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_riftwalker.desc"
+    }
+  },
+  "criteria": {
+    "tame_riftwalker": {
+      "trigger": "new_familiars:riftwalker_taming"
+    }
+  }
+}

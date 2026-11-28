@@ -1,0 +1,53 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "new_familiars:aeromancer_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:geomancer_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:riftwalker_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:inquisitor_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:stormcaller_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:volcanist_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:blightweaver_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:cryomancer_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:soulbinder_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:runekeeper_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:seraph_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:rimeblood_pet",
+      "required": false
+    }
+  ]
+}

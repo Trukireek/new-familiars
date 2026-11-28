@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:blightweaver_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_blightweaver"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_blightweaver.desc"
+    }
+  },
+  "criteria": {
+    "tame_blightweaver": {
+      "trigger": "new_familiars:blightweaver_taming"
+    }
+  }
+}

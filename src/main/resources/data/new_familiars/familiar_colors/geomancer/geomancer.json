@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "biome": "minecraft:dripstone_caves",
+      "armor": "#7A5A3C",
+      "crystal": "#FFB000"
+    },
+    {
+      "biome": "minecraft:badlands",
+      "armor": "#B5603D",
+      "crystal": "#C0392B"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "values": [
+    "minecraft:in_wall",
+    "minecraft:falling_block",
+    "minecraft:falling_anvil",
+    "minecraft:falling_stalactite"
+  ]
+}

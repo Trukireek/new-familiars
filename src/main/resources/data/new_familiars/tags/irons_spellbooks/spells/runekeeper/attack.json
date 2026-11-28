@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "irons_spellbooks:fang_strike",
+    {
+      "id": "gtbcs_geomancy_plus:pillar_of_the_resounding_earth",
+      "required": false
+    },
+    {
+      "id": "gtbcs_geomancy_plus:tremor_spike",
+      "required": false
+    },
+    {
+      "id": "gtbcs_geomancy_plus:dripstone_bolt",
+      "required": false
+    }
+  ]
+}

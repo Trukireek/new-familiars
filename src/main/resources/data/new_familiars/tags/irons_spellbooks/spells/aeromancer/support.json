@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "wind_spellbooks:tailwind",
+      "required": false
+    },
+    "irons_spellbooks:slow",
+    "irons_spellbooks:evasion"
+  ]
+}

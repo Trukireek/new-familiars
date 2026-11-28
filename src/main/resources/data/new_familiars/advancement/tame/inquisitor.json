@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:inquisitor_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_inquisitor"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_inquisitor.desc"
+    }
+  },
+  "criteria": {
+    "tame_inquisitor": {
+      "trigger": "new_familiars:inquisitor_taming"
+    }
+  }
+}

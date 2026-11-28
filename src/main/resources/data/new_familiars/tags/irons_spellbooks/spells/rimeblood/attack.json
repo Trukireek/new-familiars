@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "irons_spellbooks:ice_spikes",
+    "irons_spellbooks:icicle",
+    "irons_spellbooks:blood_needles",
+    "irons_spellbooks:blood_slash",
+    "irons_spellbooks:ray_of_siphoning"
+  ]
+}

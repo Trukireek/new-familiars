@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "gtbcs_geomancy_plus"
+    }
+  ],
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:volcanist_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_volcanist"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_volcanist.desc"
+    }
+  },
+  "criteria": {
+    "tame_volcanist": {
+      "trigger": "new_familiars:volcanist_taming"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "gtbcs_geomancy_plus:geo_conductor",
+      "required": false
+    },
+    "irons_spellbooks:slow"
+  ]
+}

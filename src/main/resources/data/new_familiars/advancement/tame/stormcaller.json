@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "wind_spellbooks"
+    }
+  ],
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:stormcaller_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_stormcaller"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_stormcaller.desc"
+    }
+  },
+  "criteria": {
+    "tame_stormcaller": {
+      "trigger": "new_familiars:stormcaller_taming"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "biome": "minecraft:beach",
+      "torso": "#1F2E5A",
+      "cloud_mantle": "#1F2E5A"
+    },
+    {
+      "biome": "minecraft:snowy_beach",
+      "torso": "#A8D8F0",
+      "cloud_mantle": "#A8D8F0"
+    },
+    {
+      "biome": "minecraft:stony_shore",
+      "torso": "#5E6B78",
+      "cloud_mantle": "#5E6B78"
+    }
+  ]
+}

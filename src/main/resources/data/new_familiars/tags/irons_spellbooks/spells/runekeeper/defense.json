@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "irons_spellbooks:fang_ward",
+    {
+      "id": "gtbcs_geomancy_plus:petrivise",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "wind_spellbooks:wind_jump",
+      "required": false
+    }
+  ]
+}
