@@ -99,7 +99,7 @@ def anchorbound():
     m = Model('anchorbound_pet')
     melee_bones(m, tag_y=17)
     m.cube('body', (-3.5, 6, -3.5), (7, 7, 7), face_opening(shaded(BRASS, seed=1), (1, 1, 5, 5), GLASS, [(2, 3), (4, 3)], EYE, eye_h=1))
-    m.cube('body', (-2, 9.5, -3.9), (4, 0.5, 0.5), shaded('#E0B565', seed=2))   # porthole frame top
+    m.cube('body', (-2.5, 12, -3.9), (5, 0.5, 0.5), shaded('#E0B565', seed=2))  # porthole frame, along the top edge
     m.cube('body', (-1, 13, -1), (2, 1.5, 2), shaded(BRASS, seed=3))            # valve on top
     m.cube('body', (-4, 5, -4), (8, 1.5, 8), shaded('#8C6A2C', seed=4))          # neck collar
     m.cube('body', (-3, 1.5, -2), (6, 4, 4), combine(shaded(COAT, seed=5), outline_band(ALL_SIDES, 0, '#1C252F')))

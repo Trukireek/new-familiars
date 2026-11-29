@@ -99,7 +99,7 @@ FAMILIARS = {
     'ravener': dict(body='ground_melee', attack=ids('blood_slash', 'blood_needles', 'devour', D + 'vein_ripper', 'ray_of_siphoning'),
                     defense=[], movement=ids('blood_step'), support=[],
                     signature=D + 'ravenous_revenant', gap_closer=I + 'blood_step'),
-    'signal_wraith': dict(body='flying', attack=ids('electrocute', 'chain_lightning', S + 'lightning_spear', 'sonic_boom', 'eldritch_blast', D + 'silence'),
+    'signal_wraith': dict(body='flying', attack=ids('ball_lightning', 'chain_lightning', S + 'lightning_spear', S + 'lightning_lash', 'eldritch_blast', D + 'silence'),
                           defense=[], movement=[], support=ids('charge'),
                           signature=H + 'soul_seekers'),
     'jade_duelist': dict(body='flying_melee', attack=ids('icicle', H + 'arcane_cards', H + 'umbrashift_barrage', H + 'ice_arrow', D + 'glacial_edge'),

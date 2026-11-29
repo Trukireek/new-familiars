@@ -34,10 +34,6 @@
       "required": false
     },
     {
-      "id": "irons_spellbooks:sonic_boom",
-      "required": false
-    },
-    {
       "id": "somakespells:crimson_marionette",
       "required": false
     },
