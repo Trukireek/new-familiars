@@ -5,18 +5,7 @@
       "modid": "wind_spellbooks"
     }
   ],
-  "type": "neoforge:add_spawns",
+  "type": "new_familiars:configured_spawns",
   "biomes": "#new_familiars:seraph_pet_spawns_in",
-  "spawn_costs": {
-    "new_familiars:seraph_pet": {
-      "charge": 4.0,
-      "energy_budget": 0.06
-    }
-  },
-  "spawners": {
-    "type": "new_familiars:seraph_pet",
-    "maxCount": 1,
-    "minCount": 1,
-    "weight": 1
-  }
+  "entity": "new_familiars:seraph_pet"
 }

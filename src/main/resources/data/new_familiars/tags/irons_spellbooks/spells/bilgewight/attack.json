@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "somakespells:water_spear",
+      "required": false
+    },
+    {
+      "id": "somakespells:water_ball",
+      "required": false
+    },
+    "irons_spellbooks:blood_needles",
+    "irons_spellbooks:blood_slash",
+    "irons_spellbooks:ray_of_siphoning",
+    {
+      "id": "somakespells:withered_rose_vortex",
+      "required": false
+    }
+  ]
+}

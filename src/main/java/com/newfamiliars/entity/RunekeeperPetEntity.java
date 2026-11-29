@@ -4,6 +4,7 @@ import com.newfamiliars.entity.goal.StoneEffigyGoal;
 import com.newfamiliars.registry.NFItems;
 import com.newfamiliars.registry.NFTriggers;
 import com.newfamiliars.util.NFColorData;
+import com.newfamiliars.util.NFBalance;
 import com.newfamiliars.util.NFTags;
 import com.newfamiliars.util.PetHelper;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
@@ -32,6 +33,8 @@ import java.util.List;
 
 /** Runekeeper: Evocation + Geo, Defensive Control, ground. Requires Geomancy Plus. */
 public class RunekeeperPetEntity extends AbstractTerrestrianSpellCastingPet {
+    /** Signature spell: cast once per summon, like Alshanex's familiars' signature spells. */
+    public static final String SIGNATURE_SPELL = "apprenticecodex:heavenly_fist";
     public static final String NAME = "runekeeper_pet";
 
     public RunekeeperPetEntity(EntityType<? extends AbstractTerrestrianSpellCastingPet> type, Level level) {
@@ -49,9 +52,11 @@ public class RunekeeperPetEntity extends AbstractTerrestrianSpellCastingPet {
     @Override
     protected WizardAttackGoal createAttackGoal(float min, float max) {
         NFTags.SpellSet s = NFTags.RUNEKEEPER;
-        return new com.newfamiliars.entity.goal.DefensiveWizardAttackGoal(this, 1.0, 40, 60)
+        NFBalance.Entry b = PetHelper.balance(s);
+        return new com.newfamiliars.entity.goal.DefensiveWizardAttackGoal(this, 1.0, b.interval()[0], b.interval()[1])
                 .setSpells(PetHelper.attack(s), PetHelper.defense(s), PetHelper.movement(s), PetHelper.support(s))
                 .setAllowFleeing(true)
+                .setSingleUseSpell(PetHelper.spell(SIGNATURE_SPELL), b.signatureDelay()[0], b.signatureDelay()[1], b.signatureLevel()[0], b.signatureLevel()[1])
                 .setSpellQuality(min, max);
     }
 
@@ -117,7 +122,7 @@ public class RunekeeperPetEntity extends AbstractTerrestrianSpellCastingPet {
 
     @Override
     public List<AbstractSpell> getCompendiumSpells() {
-        return PetHelper.compendiumSpells(NFTags.RUNEKEEPER);
+        return PetHelper.compendiumSpells(NFTags.RUNEKEEPER, List.of(PetHelper.spell(SIGNATURE_SPELL)));
     }
 
     @Override

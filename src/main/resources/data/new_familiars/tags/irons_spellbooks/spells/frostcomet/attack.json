@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hazennstuff:cosmic_bolt",
+      "required": false
+    },
+    {
+      "id": "hazennstuff:shooting_star",
+      "required": false
+    },
+    {
+      "id": "hazennstuff:ice_arrow",
+      "required": false
+    },
+    "irons_spellbooks:icicle",
+    {
+      "id": "apprenticecodex:lunar_aim",
+      "required": false
+    },
+    "irons_spellbooks:ice_block"
+  ]
+}

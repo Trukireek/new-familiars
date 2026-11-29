@@ -7,13 +7,12 @@
       "required": false
     },
     {
-      "id": "gtbcs_geomancy_plus:tremor_spike",
-      "required": false
-    },
-    {
       "id": "gtbcs_geomancy_plus:dripstone_bolt",
       "required": false
     },
-    "discerning_the_eldritch:guardians_gaze"
+    {
+      "id": "discerning_the_eldritch:guardians_gaze",
+      "required": false
+    }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:penitent_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_penitent"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_penitent.desc"
+    }
+  },
+  "criteria": {
+    "tame_penitent": {
+      "trigger": "new_familiars:penitent_taming"
+    }
+  }
+}

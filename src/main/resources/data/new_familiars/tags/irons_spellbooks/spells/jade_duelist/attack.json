@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "irons_spellbooks:icicle",
+    {
+      "id": "hazennstuff:arcane_cards",
+      "required": false
+    },
+    {
+      "id": "hazennstuff:umbrashift_barrage",
+      "required": false
+    },
+    {
+      "id": "hazennstuff:ice_arrow",
+      "required": false
+    },
+    {
+      "id": "discerning_the_eldritch:glacial_edge",
+      "required": false
+    }
+  ]
+}

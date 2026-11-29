@@ -23,6 +23,9 @@ public class NFEffects {
     /** Stormcaller: Eye of the Storm (lightning immunity). */
     public static final DeferredHolder<MobEffect, ImmunityEffect> EYE_OF_THE_STORM = EFFECTS.register("eye_of_the_storm",
             () -> new ImmunityEffect(0x9FC6E8, NFTags.EYE_OF_THE_STORM_IMMUNE));
+    /** Wellspring: Spring-fed (drowning immunity). */
+    public static final DeferredHolder<MobEffect, ImmunityEffect> SPRING_FED = EFFECTS.register("spring_fed",
+            () -> new ImmunityEffect(0x9FE3F0, NFTags.SPRING_FED_IMMUNE));
     /** Rimeblood: Cold Blood. */
     public static final DeferredHolder<MobEffect, ColdBloodEffect> COLD_BLOOD = EFFECTS.register("cold_blood",
             () -> new ColdBloodEffect(MobEffectCategory.BENEFICIAL, 0x9E1B2F));

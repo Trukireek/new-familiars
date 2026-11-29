@@ -34,6 +34,15 @@ public class NewFamiliarsMod {
         NFTriggers.register(modEventBus);
         NFCreativeTab.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(this::onAddReloadListeners);
+        BIOME_MODIFIERS.register(modEventBus);
+        modContainer.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, NFConfig.SPEC);
+    }
+
+    private static final net.neoforged.neoforge.registries.DeferredRegister<com.mojang.serialization.MapCodec<? extends net.neoforged.neoforge.common.world.BiomeModifier>> BIOME_MODIFIERS =
+            net.neoforged.neoforge.registries.DeferredRegister.create(net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, MODID);
+
+    static {
+        BIOME_MODIFIERS.register("configured_spawns", () -> com.newfamiliars.world.ConfiguredSpawnsBiomeModifier.CODEC);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
@@ -42,6 +51,7 @@ public class NewFamiliarsMod {
 
     private void onAddReloadListeners(AddReloadListenerEvent event) {
         NFColorData.all().forEach(event::addListener);
+        event.addListener(com.newfamiliars.util.NFBalance.INSTANCE);
     }
 
     public static ResourceLocation id(String path) {

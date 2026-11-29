@@ -47,6 +47,8 @@ neoForge {
             sourceSet = sourceSets.gametest
             // -Pscreens: create a test world, line up every familiar, take screenshots, quit
             systemProperty 'new_familiars.screenshot', project.hasProperty('screens') ? 'true' : 'false'
+            systemProperty 'new_familiars.screenshotSet', project.findProperty('screenSet') ?: 'new'
+            systemProperty 'new_familiars.screenshotHats', project.hasProperty('screenHats') ? 'true' : 'false'
             programArguments.addAll('--mixin.config', 'new_familiars.test.mixins.json')
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
@@ -63,6 +65,10 @@ neoForge {
             systemProperty 'new_familiars.castingTests', project.hasProperty('castingTests') ? 'true' : 'false'
             // -PspellProbe: cast every spell from the other spell mods once and report errors
             systemProperty 'new_familiars.spellProbe', project.hasProperty('spellProbe') ? 'true' : 'false'
+            // -PspellMeasure: measure damage / targets hit for every familiar spell, writes run/spell_measure.tsv
+            systemProperty 'new_familiars.spellMeasure', project.hasProperty('spellMeasure') ? 'true' : 'false'
+            systemProperty 'new_familiars.castingOnly', project.findProperty('castingOnly') ?: ''
+            systemProperty 'new_familiars.measureOnly', project.findProperty('measureOnly') ?: ''
             systemProperty 'new_familiars.probeSkip', project.findProperty('probeSkip') ?: ''
             // test-only mixin that records every spell a mob starts casting
             programArguments.addAll('--mixin.config', 'new_familiars.test.mixins.json')

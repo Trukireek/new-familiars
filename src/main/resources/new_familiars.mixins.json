@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.newfamiliars.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SpellAimMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "cast_interval": [
+    50,
+    75
+  ],
+  "signature": {
+    "spell": "hazennstuff:death_sentence",
+    "delay": [
+      160,
+      300
+    ],
+    "level": [
+      2,
+      2
+    ]
+  },
+  "weights": {
+    "hazennstuff:shard_sword": 3,
+    "hazennstuff:syringe_barrage": 2,
+    "irons_spellbooks:blight": 1,
+    "irons_spellbooks:firefly_swarm": 2,
+    "irons_spellbooks:poison_arrow": 2,
+    "irons_spellbooks:root": 2
+  }
+}

@@ -31,28 +31,51 @@ public final class PetHelper {
         return io.redspace.ironsspellbooks.api.registry.SpellRegistry.getSpell(ResourceLocation.parse(id));
     }
 
+    /**
+     * Spell lists for the attack AI. The AI picks uniformly from a list, so each spell appears as many times as its
+     * weight (light 3, medium 2, heavy 1): light spells are cast most, heavy ones least.
+     */
     public static List<AbstractSpell> attack(NFTags.SpellSet set) {
-        return HelperMethods.getSpellsFromTag(set.attack());
+        return weighted(set, set.attack());
     }
 
     public static List<AbstractSpell> defense(NFTags.SpellSet set) {
-        return HelperMethods.getSpellsFromTag(set.defense());
+        return weighted(set, set.defense());
     }
 
     public static List<AbstractSpell> movement(NFTags.SpellSet set) {
-        return HelperMethods.getSpellsFromTag(set.movement());
+        return weighted(set, set.movement());
     }
 
     public static List<AbstractSpell> support(NFTags.SpellSet set) {
-        return HelperMethods.getSpellsFromTag(set.support());
+        return weighted(set, set.support());
+    }
+
+    public static List<AbstractSpell> weighted(NFTags.SpellSet set, net.minecraft.tags.TagKey<AbstractSpell> tag) {
+        List<AbstractSpell> result = new ArrayList<>();
+        for (AbstractSpell spell : HelperMethods.getSpellsFromTag(tag)) {
+            for (int i = NFBalance.weight(set.name(), spell.getSpellResource()); i > 0; i--) {
+                result.add(spell);
+            }
+        }
+        return result;
+    }
+
+    public static NFBalance.Entry balance(NFTags.SpellSet set) {
+        return NFBalance.get(set.name());
+    }
+
+    /** Unweighted (one entry per spell), for the compendium. */
+    private static List<AbstractSpell> plain(net.minecraft.tags.TagKey<AbstractSpell> tag) {
+        return HelperMethods.getSpellsFromTag(tag);
     }
 
     public static List<AbstractSpell> compendiumSpells(NFTags.SpellSet set, List<AbstractSpell> extra) {
         List<AbstractSpell> result = new ArrayList<>();
-        result.addAll(attack(set));
-        result.addAll(defense(set));
-        result.addAll(movement(set));
-        result.addAll(support(set));
+        result.addAll(plain(set.attack()));
+        result.addAll(plain(set.defense()));
+        result.addAll(plain(set.movement()));
+        result.addAll(plain(set.support()));
         result.addAll(extra);
         return result.stream().distinct().toList();
     }

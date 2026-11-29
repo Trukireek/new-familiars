@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:jade_duelist_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_jade_duelist"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_jade_duelist.desc"
+    }
+  },
+  "criteria": {
+    "tame_jade_duelist": {
+      "trigger": "new_familiars:jade_duelist_taming"
+    }
+  }
+}

@@ -1,6 +1,7 @@
 package com.newfamiliars.event;
 
 import com.newfamiliars.NewFamiliarsMod;
+import com.newfamiliars.entity.*;
 import com.newfamiliars.entity.AeromancerPetEntity;
 import com.newfamiliars.entity.BlightweaverPetEntity;
 import com.newfamiliars.entity.CryomancerPetEntity;
@@ -35,6 +36,24 @@ public class NFModEvents {
         event.put(NFEntities.BLIGHTWEAVER_PET.get(), BlightweaverPetEntity.prepareAttributes().build());
         event.put(NFEntities.SOULBINDER_PET.get(), SoulbinderPetEntity.prepareAttributes().build());
         event.put(NFEntities.RIMEBLOOD_PET.get(), RimebloodPetEntity.prepareAttributes().build());
+        // GEN-BEGIN attributes
+        event.put(NFEntities.TIDECALLER_PET.get(), TidecallerPetEntity.prepareAttributes().build());
+        event.put(NFEntities.ANCHORBOUND_PET.get(), AnchorboundPetEntity.prepareAttributes().build());
+        event.put(NFEntities.WELLSPRING_PET.get(), WellspringPetEntity.prepareAttributes().build());
+        event.put(NFEntities.BILGEWIGHT_PET.get(), BilgewightPetEntity.prepareAttributes().build());
+        event.put(NFEntities.REEFGUNNER_PET.get(), ReefgunnerPetEntity.prepareAttributes().build());
+        event.put(NFEntities.TEMPEST_EEL_PET.get(), TempestEelPetEntity.prepareAttributes().build());
+        event.put(NFEntities.STARSEER_PET.get(), StarseerPetEntity.prepareAttributes().build());
+        event.put(NFEntities.FROSTCOMET_PET.get(), FrostcometPetEntity.prepareAttributes().build());
+        event.put(NFEntities.PRISM_PET.get(), PrismPetEntity.prepareAttributes().build());
+        event.put(NFEntities.GLOWCAP_PET.get(), GlowcapPetEntity.prepareAttributes().build());
+        event.put(NFEntities.CINDERSTEP_PET.get(), CinderstepPetEntity.prepareAttributes().build());
+        event.put(NFEntities.HOLLOW_JESTER_PET.get(), HollowJesterPetEntity.prepareAttributes().build());
+        event.put(NFEntities.PENITENT_PET.get(), PenitentPetEntity.prepareAttributes().build());
+        event.put(NFEntities.RAVENER_PET.get(), RavenerPetEntity.prepareAttributes().build());
+        event.put(NFEntities.SIGNAL_WRAITH_PET.get(), SignalWraithPetEntity.prepareAttributes().build());
+        event.put(NFEntities.JADE_DUELIST_PET.get(), JadeDuelistPetEntity.prepareAttributes().build());
+// GEN-END attributes
         if (NewFamiliarsMod.isWindSpellbooksInstalled()) {
             event.put(NFEntities.AEROMANCER_PET.get(), AeromancerPetEntity.prepareAttributes().build());
             event.put(NFEntities.STORMCALLER_PET.get(), StormcallerPetEntity.prepareAttributes().build());
@@ -55,6 +74,24 @@ public class NFModEvents {
         register(event, NFEntities.RIFTWALKER_PET);
         register(event, NFEntities.INQUISITOR_PET);
         register(event, NFEntities.BLIGHTWEAVER_PET);
+        // GEN-BEGIN placements
+        register(event, NFEntities.TIDECALLER_PET);
+        register(event, NFEntities.ANCHORBOUND_PET);
+        register(event, NFEntities.WELLSPRING_PET);
+        register(event, NFEntities.BILGEWIGHT_PET);
+        register(event, NFEntities.REEFGUNNER_PET);
+        register(event, NFEntities.TEMPEST_EEL_PET);
+        register(event, NFEntities.STARSEER_PET);
+        register(event, NFEntities.FROSTCOMET_PET);
+        register(event, NFEntities.PRISM_PET);
+        register(event, NFEntities.GLOWCAP_PET);
+        register(event, NFEntities.CINDERSTEP_PET);
+        register(event, NFEntities.HOLLOW_JESTER_PET);
+        register(event, NFEntities.PENITENT_PET);
+        register(event, NFEntities.RAVENER_PET);
+        register(event, NFEntities.SIGNAL_WRAITH_PET);
+        register(event, NFEntities.JADE_DUELIST_PET);
+// GEN-END placements
         if (NewFamiliarsMod.isWindSpellbooksInstalled()) {
             register(event, NFEntities.AEROMANCER_PET);
             register(event, NFEntities.STORMCALLER_PET);

@@ -1,0 +1,25 @@
+{
+  "cast_interval": [
+    40,
+    50
+  ],
+  "signature": {
+    "spell": "hazennstuff:shadow_reaver",
+    "delay": [
+      400,
+      500
+    ],
+    "level": [
+      1,
+      2
+    ]
+  },
+  "weights": {
+    "discerning_the_eldritch:glacial_edge": 2,
+    "hazennstuff:arcane_cards": 2,
+    "hazennstuff:ice_arrow": 2,
+    "hazennstuff:umbrashift_barrage": 3,
+    "irons_spellbooks:icicle": 2,
+    "somakespells:render_rush": 3
+  }
+}

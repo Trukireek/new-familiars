@@ -3,6 +3,7 @@ package com.newfamiliars.entity;
 import com.newfamiliars.registry.NFEffects;
 import com.newfamiliars.registry.NFItems;
 import com.newfamiliars.registry.NFTriggers;
+import com.newfamiliars.util.NFBalance;
 import com.newfamiliars.util.NFTags;
 import com.newfamiliars.util.PetHelper;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
@@ -35,6 +36,8 @@ import java.util.List;
 
 /** Rimeblood: Ice + Blood, Lifesteal / Control, ground. Obtained by casting Ray of Siphoning near an untamed Frostling. */
 public class RimebloodPetEntity extends AbstractTerrestrianSpellCastingPet {
+    /** Signature spell: cast once per summon, like Alshanex's familiars' signature spells. */
+    public static final String SIGNATURE_SPELL = "somakespells:halberd_strike";
     public static final String NAME = "rimeblood_pet";
 
     public RimebloodPetEntity(EntityType<? extends AbstractTerrestrianSpellCastingPet> type, Level level) {
@@ -50,9 +53,11 @@ public class RimebloodPetEntity extends AbstractTerrestrianSpellCastingPet {
     @Override
     protected WizardAttackGoal createAttackGoal(float min, float max) {
         NFTags.SpellSet s = NFTags.RIMEBLOOD;
-        return new com.newfamiliars.entity.goal.DefensiveWizardAttackGoal(this, 1.25, 50, 75)
+        NFBalance.Entry b = PetHelper.balance(s);
+        return new com.newfamiliars.entity.goal.DefensiveWizardAttackGoal(this, 1.25, b.interval()[0], b.interval()[1])
                 .setSpells(PetHelper.attack(s), PetHelper.defense(s), PetHelper.movement(s), PetHelper.support(s))
                 .setAllowFleeing(true)
+                .setSingleUseSpell(PetHelper.spell(SIGNATURE_SPELL), b.signatureDelay()[0], b.signatureDelay()[1], b.signatureLevel()[0], b.signatureLevel()[1])
                 .setSpellQuality(min, max);
     }
 
@@ -137,7 +142,7 @@ public class RimebloodPetEntity extends AbstractTerrestrianSpellCastingPet {
 
     @Override
     public List<AbstractSpell> getCompendiumSpells() {
-        return PetHelper.compendiumSpells(NFTags.RIMEBLOOD);
+        return PetHelper.compendiumSpells(NFTags.RIMEBLOOD, List.of(PetHelper.spell(SIGNATURE_SPELL)));
     }
 
     @Override

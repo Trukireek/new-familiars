@@ -4,6 +4,14 @@
     {
       "id": "new_familiars:cryomancer_pet",
       "required": false
+    },
+    {
+      "id": "new_familiars:frostcomet_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:jade_duelist_pet",
+      "required": false
     }
   ]
 }

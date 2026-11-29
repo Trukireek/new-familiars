@@ -1,0 +1,24 @@
+{
+  "cast_interval": [
+    30,
+    40
+  ],
+  "signature": {
+    "spell": "discerning_the_eldritch:zealous_harbinger",
+    "delay": [
+      400,
+      500
+    ],
+    "level": [
+      1,
+      1
+    ]
+  },
+  "weights": {
+    "apprenticecodex:sacred_arrow": 3,
+    "discerning_the_eldritch:libras_judgement": 2,
+    "irons_spellbooks:fortify": 1,
+    "irons_spellbooks:guiding_bolt": 3,
+    "irons_spellbooks:sunbeam": 1
+  }
+}

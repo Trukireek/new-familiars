@@ -1,0 +1,27 @@
+{
+  "cast_interval": [
+    30,
+    40
+  ],
+  "signature": {
+    "spell": "somakespells:firestorm_vortex",
+    "delay": [
+      800,
+      1000
+    ],
+    "level": [
+      1,
+      1
+    ]
+  },
+  "weights": {
+    "gtbcs_geomancy_plus:eroding_boulder": 2,
+    "gtbcs_geomancy_plus:fissure": 3,
+    "gtbcs_geomancy_plus:petrivise": 2,
+    "gtbcs_geomancy_plus:tremor_step": 1,
+    "irons_spellbooks:blaze_storm": 2,
+    "irons_spellbooks:fireball": 3,
+    "irons_spellbooks:heat_surge": 3,
+    "irons_spellbooks:magma_bomb": 1
+  }
+}

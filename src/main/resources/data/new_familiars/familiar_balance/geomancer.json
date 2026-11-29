@@ -1,0 +1,26 @@
+{
+  "cast_interval": [
+    30,
+    40
+  ],
+  "signature": {
+    "spell": "gtbcs_geomancy_plus:pillar_of_the_resounding_earth",
+    "delay": [
+      800,
+      1000
+    ],
+    "level": [
+      1,
+      1
+    ]
+  },
+  "weights": {
+    "gtbcs_geomancy_plus:dripstone_bolt": 2,
+    "gtbcs_geomancy_plus:eroding_boulder": 1,
+    "gtbcs_geomancy_plus:fissure": 2,
+    "gtbcs_geomancy_plus:geo_conductor": 1,
+    "gtbcs_geomancy_plus:petrivise": 2,
+    "gtbcs_geomancy_plus:seismic_surf": 1,
+    "somakespells:earthbound": 2
+  }
+}

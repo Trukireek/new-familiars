@@ -28,12 +28,37 @@ import java.util.List;
 @EventBusSubscriber(modid = NewFamiliarsMod.MODID, value = Dist.CLIENT)
 public class ScreenshotHarness {
     private static final boolean ENABLED = Boolean.getBoolean("new_familiars.screenshot");
-    private static final List<String> MOBS = List.of(
+    private static final List<String> MOBS = "old".equals(System.getProperty("new_familiars.screenshotSet")) ? List.of(
             "alshanex_familiars:scorcher_pet",
-            "new_familiars:aeromancer_pet", "new_familiars:geomancer_pet", "new_familiars:riftwalker_pet",
-            "new_familiars:inquisitor_pet", "new_familiars:stormcaller_pet", "new_familiars:volcanist_pet",
-            "new_familiars:blightweaver_pet", "new_familiars:cryomancer_pet", "new_familiars:soulbinder_pet",
-            "new_familiars:runekeeper_pet", "new_familiars:seraph_pet", "new_familiars:rimeblood_pet");
+            "new_familiars:aeromancer_pet",
+            "new_familiars:geomancer_pet",
+            "new_familiars:riftwalker_pet",
+            "new_familiars:inquisitor_pet",
+            "new_familiars:stormcaller_pet",
+            "new_familiars:volcanist_pet",
+            "new_familiars:blightweaver_pet",
+            "new_familiars:cryomancer_pet",
+            "new_familiars:soulbinder_pet",
+            "new_familiars:runekeeper_pet",
+            "new_familiars:seraph_pet",
+            "new_familiars:rimeblood_pet") : List.of(
+            "alshanex_familiars:scorcher_pet",
+            "new_familiars:tidecaller_pet",
+            "new_familiars:anchorbound_pet",
+            "new_familiars:wellspring_pet",
+            "new_familiars:bilgewight_pet",
+            "new_familiars:reefgunner_pet",
+            "new_familiars:tempest_eel_pet",
+            "new_familiars:starseer_pet",
+            "new_familiars:frostcomet_pet",
+            "new_familiars:prism_pet",
+            "new_familiars:glowcap_pet",
+            "new_familiars:cinderstep_pet",
+            "new_familiars:hollow_jester_pet",
+            "new_familiars:penitent_pet",
+            "new_familiars:ravener_pet",
+            "new_familiars:signal_wraith_pet",
+            "new_familiars:jade_duelist_pet");
     private static int stage = 0;
     private static int ticks = 0;
 
@@ -85,9 +110,9 @@ public class ScreenshotHarness {
         }
         if (stage == 2 && ticks == 300) {
             Screenshot.grab(mc.gameDirectory, "nf_row_close.png", mc.getMainRenderTarget(), c -> NewFamiliarsMod.LOGGER.info("[screens] {}", c.getString()));
-            // helmet check: put a helmet on every familiar (iron armor helmet + a carved pumpkin item hat alternate)
+            // helmets go on only with -Dnew_familiars.screenshotHats=true
             MinecraftServer server = mc.getSingleplayerServer();
-            server.execute(() -> {
+            if (Boolean.getBoolean("new_familiars.screenshotHats")) server.execute(() -> {
                 var player = server.getPlayerList().getPlayers().get(0);
                 int i = 0;
                 for (var e : player.serverLevel().getEntitiesOfClass(net.alshanex.familiarslib.entity.AbstractSpellCastingPet.class, player.getBoundingBox().inflate(30))) {
@@ -111,7 +136,44 @@ public class ScreenshotHarness {
                 Screenshot.grab(mc.gameDirectory, file, mc.getMainRenderTarget(), c -> NewFamiliarsMod.LOGGER.info("[screens] {}", c.getString()));
             }
         }
-        if (stage == 2 && ticks == 330 + MOBS.size() * 15 + 20) {
+        // live-AI fight: melee familiars and the Penitent against tough zombies, screenshots mid-fight
+        int fight = 330 + MOBS.size() * 15 + 20;
+        if (stage == 2 && ticks == fight) {
+            MinecraftServer server = mc.getSingleplayerServer();
+            run(server, "kill @e[type=!player]");
+            run(server, "tp @p 0 -58 -6 0 20");
+            String[] fighters = {"new_familiars:anchorbound_pet", "new_familiars:cinderstep_pet", "new_familiars:jade_duelist_pet",
+                    "new_familiars:ravener_pet", "new_familiars:penitent_pet", "new_familiars:riftwalker_pet"};
+            for (int i = 0; i < fighters.length; i++) {
+                double x = (i - 2.5) * 3.0;
+                run(server, String.format(java.util.Locale.ROOT, "summon %s %.1f -60 4 {PersistenceRequired:1b,Tags:[\"nf_fighter\"]}", fighters[i], x));
+                run(server, String.format(java.util.Locale.ROOT,
+                        "summon zombie %.1f -60 9 {PersistenceRequired:1b,Tags:[\"nf_target\"],Attributes:[{id:\"minecraft:generic.max_health\",base:500},{id:\"minecraft:generic.movement_speed\",base:0.0}],Health:500f}", x));
+            }
+            server.execute(() -> {
+                var level = server.getPlayerList().getPlayers().get(0).serverLevel();
+                var box = server.getPlayerList().getPlayers().get(0).getBoundingBox().inflate(40);
+                var targets = level.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, box);
+                for (var pet : level.getEntitiesOfClass(net.alshanex.familiarslib.entity.AbstractSpellCastingPet.class, box)) {
+                    targets.stream().min(java.util.Comparator.comparingDouble(pet::distanceTo)).ifPresent(pet::setTarget);
+                }
+            });
+        }
+        for (int k = 1; k <= 4; k++) {
+            if (stage == 2 && ticks == fight + 40 * k) {
+                Screenshot.grab(mc.gameDirectory, "nf_fight_" + k + ".png", mc.getMainRenderTarget(), c -> NewFamiliarsMod.LOGGER.info("[screens] {}", c.getString()));
+            }
+        }
+        if (stage == 2 && ticks == fight + 200) {
+            MinecraftServer server = mc.getSingleplayerServer();
+            server.execute(() -> {
+                var level = server.getPlayerList().getPlayers().get(0).serverLevel();
+                for (var z : level.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, server.getPlayerList().getPlayers().get(0).getBoundingBox().inflate(40))) {
+                    NewFamiliarsMod.LOGGER.info("[fight] target at x={} health {}/{}", String.format("%.1f", z.getX()), z.getHealth(), z.getMaxHealth());
+                }
+            });
+        }
+        if (stage == 2 && ticks == fight + 210) {
             // Heal check: a Seraph owned by the real player, player hurt and in survival.
             MinecraftServer server = mc.getSingleplayerServer();
             run(server, "kill @e[type=!player]");

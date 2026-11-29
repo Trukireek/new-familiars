@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:signal_wraith_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_signal_wraith"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_signal_wraith.desc"
+    }
+  },
+  "criteria": {
+    "tame_signal_wraith": {
+      "trigger": "new_familiars:signal_wraith_taming"
+    }
+  }
+}

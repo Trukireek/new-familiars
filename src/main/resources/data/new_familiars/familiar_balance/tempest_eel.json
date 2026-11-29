@@ -1,0 +1,25 @@
+{
+  "cast_interval": [
+    40,
+    60
+  ],
+  "signature": {
+    "spell": "somakespells:lightning_swarm",
+    "delay": [
+      160,
+      300
+    ],
+    "level": [
+      3,
+      5
+    ]
+  },
+  "weights": {
+    "hazennstuff:hydrobullet": 2,
+    "hazennstuff:water_bolt": 3,
+    "irons_spellbooks:chain_lightning": 2,
+    "irons_spellbooks:electrocute": 1,
+    "somakespells:lightning_ball": 1,
+    "somakespells:lightning_lash": 3
+  }
+}

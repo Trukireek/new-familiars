@@ -1,0 +1,23 @@
+{
+  "cast_interval": [
+    40,
+    60
+  ],
+  "signature": {
+    "spell": "gtbcs_geomancy_plus:solar_storm",
+    "delay": [
+      400,
+      500
+    ],
+    "level": [
+      1,
+      2
+    ]
+  },
+  "weights": {
+    "apprenticecodex:sacred_arrow": 3,
+    "hazennstuff:golden_shower": 2,
+    "somakespells:sea_serpent_jet": 2,
+    "somakespells:water_ball": 2
+  }
+}

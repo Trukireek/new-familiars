@@ -38,11 +38,25 @@ import java.util.function.Supplier;
 @EventBusSubscriber(modid = NewFamiliarsMod.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class NFCastingTests {
     private static final int DURATION = 7200;
+    /** Melee hits landed per familiar (direct mob attacks). */
+    static final java.util.Map<java.util.UUID, Integer> MELEE_HITS = new java.util.concurrent.ConcurrentHashMap<>();
 
     @SubscribeEvent
     public static void register(RegisterGameTestsEvent event) {
         if (Boolean.getBoolean("new_familiars.castingTests")) {
             event.register(NFCastingTests.class);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) -> {
+                if (e.getSource().getEntity() instanceof AbstractSpellCastingPet pet && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.MOB_ATTACK)) {
+                    MELEE_HITS.merge(pet.getUUID(), 1, Integer::sum);
+                }
+            });
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> {
+                if (e.getEntity() instanceof AbstractSpellCastingPet pet) {
+                    NewFamiliarsMod.LOGGER.info("[death] {} killed by {} ({}), last casts {}", pet.getType().toShortString(), e.getSource().getMsgId(),
+                            e.getSource().getEntity() == null ? "no entity" : e.getSource().getEntity().getType().toShortString(),
+                            CastLog.CASTS.getOrDefault(pet.getUUID(), List.of()).stream().skip(Math.max(0, CastLog.CASTS.getOrDefault(pet.getUUID(), List.of()).size() - 3)).toList());
+                }
+            });
         }
     }
 
@@ -51,10 +65,8 @@ public class NFCastingTests {
         for (TagKey<AbstractSpell> t : List.of(set.attack(), set.defense(), set.movement(), set.support())) {
             all.addAll(HelperMethods.getSpellsFromTag(t));
         }
-        if (extraPrefix != null) {
-            all.addAll(HelperMethods.getSpellsFromTag(NFTags.SERAPH_HEALING));
-            all.addAll(HelperMethods.getSpellsFromTag(NFTags.SERAPH_BUFFING));
-        }
+        all.addAll(HelperMethods.getSpellsFromTag(new TagKey<>(io.redspace.ironsspellbooks.api.registry.SpellRegistry.SPELL_REGISTRY_KEY, NewFamiliarsMod.id(extraPrefix + "/healing"))));
+        all.addAll(HelperMethods.getSpellsFromTag(new TagKey<>(io.redspace.ironsspellbooks.api.registry.SpellRegistry.SPELL_REGISTRY_KEY, NewFamiliarsMod.id(extraPrefix + "/buffing"))));
         return all.stream().distinct().toList();
     }
 
@@ -134,12 +146,29 @@ public class NFCastingTests {
         map.put("runekeeper", new Object[]{NFEntities.RUNEKEEPER_PET, NFTags.RUNEKEEPER});
         map.put("seraph", new Object[]{NFEntities.SERAPH_PET, NFTags.SERAPH});
         map.put("rimeblood", new Object[]{NFEntities.RIMEBLOOD_PET, NFTags.RIMEBLOOD});
+        map.put("tidecaller", new Object[]{NFEntities.TIDECALLER_PET, NFTags.TIDECALLER});
+        map.put("anchorbound", new Object[]{NFEntities.ANCHORBOUND_PET, NFTags.ANCHORBOUND});
+        map.put("wellspring", new Object[]{NFEntities.WELLSPRING_PET, NFTags.WELLSPRING});
+        map.put("bilgewight", new Object[]{NFEntities.BILGEWIGHT_PET, NFTags.BILGEWIGHT});
+        map.put("reefgunner", new Object[]{NFEntities.REEFGUNNER_PET, NFTags.REEFGUNNER});
+        map.put("tempest_eel", new Object[]{NFEntities.TEMPEST_EEL_PET, NFTags.TEMPEST_EEL});
+        map.put("starseer", new Object[]{NFEntities.STARSEER_PET, NFTags.STARSEER});
+        map.put("frostcomet", new Object[]{NFEntities.FROSTCOMET_PET, NFTags.FROSTCOMET});
+        map.put("prism", new Object[]{NFEntities.PRISM_PET, NFTags.PRISM});
+        map.put("glowcap", new Object[]{NFEntities.GLOWCAP_PET, NFTags.GLOWCAP});
+        map.put("cinderstep", new Object[]{NFEntities.CINDERSTEP_PET, NFTags.CINDERSTEP});
+        map.put("hollow_jester", new Object[]{NFEntities.HOLLOW_JESTER_PET, NFTags.HOLLOW_JESTER});
+        map.put("penitent", new Object[]{NFEntities.PENITENT_PET, NFTags.PENITENT});
+        map.put("ravener", new Object[]{NFEntities.RAVENER_PET, NFTags.RAVENER});
+        map.put("signal_wraith", new Object[]{NFEntities.SIGNAL_WRAITH_PET, NFTags.SIGNAL_WRAITH});
+        map.put("jade_duelist", new Object[]{NFEntities.JADE_DUELIST_PET, NFTags.JADE_DUELIST});
 
         List<TestFunction> tests = new ArrayList<>();
+        java.util.Set<String> only = new java.util.HashSet<>(java.util.Arrays.asList(System.getProperty("new_familiars.castingOnly", "").split(",")));
         map.forEach((name, data) -> {
             Supplier<? extends EntityType<? extends AbstractSpellCastingPet>> type = (Supplier<? extends EntityType<? extends AbstractSpellCastingPet>>) data[0];
             NFTags.SpellSet set = (NFTags.SpellSet) data[1];
-            if (type == null) {
+            if (type == null || (!only.contains("") && !only.contains(name))) {
                 return;
             }
             tests.add(new TestFunction("new_familiars_casting", "new_familiars.cast_" + name, NewFamiliarsMod.MODID + ":arena",
@@ -180,12 +209,12 @@ public class NFCastingTests {
                     casts[0] = log.size();
                     String goals = pet.goalSelector.getAvailableGoals().stream().filter(g -> g.isRunning())
                             .map(g -> g.getGoal().getClass().getSimpleName()).toList().toString();
-                    List<String> expected = expected(set, name.equals("seraph") ? "seraph" : null).stream()
+                    List<String> expected = expected(set, name).stream()
                             .map(sp -> sp.getSpellResource().toString()).toList();
                     List<String> missing = expected.stream().filter(e -> !cast.contains(e)).toList();
                     List<String> extra = cast.stream().filter(c -> !expected.contains(c)).toList();
-                    NewFamiliarsMod.LOGGER.info("[casting] {}: {} casts ({} defense), used {}/{} spells | never cast={} | failed pre-cast checks={} | other={} | alive={} target={} goals={}",
-                            name, casts[0], defenseCasts(set, log), expected.size() - missing.size(), expected.size(), missing,
+                    NewFamiliarsMod.LOGGER.info("[casting] {}: {} melee hits, {} casts ({} defense), used {}/{} spells | never cast={} | failed pre-cast checks={} | other={} | alive={} target={} goals={}",
+                            name, MELEE_HITS.getOrDefault(pet.getUUID(), 0), casts[0], defenseCasts(set, log), expected.size() - missing.size(), expected.size(), missing,
                             rejected.stream().distinct().toList(), extra, pet.isAlive(), pet.getTarget() == null ? null : pet.getTarget().getType(), goals);
                     helper.succeed();
                 });

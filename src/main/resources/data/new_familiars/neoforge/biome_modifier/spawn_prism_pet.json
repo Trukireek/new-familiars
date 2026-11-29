@@ -1,0 +1,5 @@
+{
+  "type": "new_familiars:configured_spawns",
+  "biomes": "#new_familiars:prism_pet_spawns_in",
+  "entity": "new_familiars:prism_pet"
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:hollow_jester_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_hollow_jester"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_hollow_jester.desc"
+    }
+  },
+  "criteria": {
+    "tame_hollow_jester": {
+      "trigger": "new_familiars:hollow_jester_taming"
+    }
+  }
+}

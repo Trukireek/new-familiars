@@ -1,0 +1,25 @@
+{
+  "cast_interval": [
+    30,
+    40
+  ],
+  "signature": {
+    "spell": "somakespells:inverted_sea",
+    "delay": [
+      400,
+      500
+    ],
+    "level": [
+      1,
+      2
+    ]
+  },
+  "weights": {
+    "hazennstuff:horn_shell": 3,
+    "hazennstuff:hydrobullet": 2,
+    "hazennstuff:razorblade_typhoon": 3,
+    "hazennstuff:thorn_chakram": 2,
+    "hazennstuff:water_bolt": 2,
+    "irons_spellbooks:poison_splash": 1
+  }
+}

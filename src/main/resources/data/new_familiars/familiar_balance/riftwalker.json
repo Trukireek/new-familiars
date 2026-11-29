@@ -1,0 +1,27 @@
+{
+  "cast_interval": [
+    40,
+    50
+  ],
+  "signature": {
+    "spell": "discerning_the_eldritch:esoteric_edge",
+    "delay": [
+      400,
+      500
+    ],
+    "level": [
+      1,
+      2
+    ]
+  },
+  "weights": {
+    "irons_spellbooks:chain_lightning": 2,
+    "irons_spellbooks:electrocute": 1,
+    "irons_spellbooks:evasion": 1,
+    "irons_spellbooks:shadow_slash": 3,
+    "irons_spellbooks:shockwave": 2,
+    "irons_spellbooks:teleport": 3,
+    "irons_spellbooks:volt_strike": 2,
+    "somakespells:lightning_spear": 2
+  }
+}

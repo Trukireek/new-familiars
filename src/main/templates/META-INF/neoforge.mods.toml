@@ -60,3 +60,35 @@ file="META-INF/accesstransformer.cfg"
     versionRange="[1.1.0,)"
     ordering="AFTER"
     side="BOTH"
+
+# The second batch of familiars uses these mods' spells and schools.
+[[dependencies.${mod_id}]]
+    modId="somakespells"
+    type="required"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="hazennstuff"
+    type="required"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="discerning_the_eldritch"
+    type="required"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="apprenticecodex"
+    type="required"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+
+[[mixins]]
+config="new_familiars.mixins.json"

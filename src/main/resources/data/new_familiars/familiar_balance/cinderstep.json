@@ -1,0 +1,25 @@
+{
+  "cast_interval": [
+    40,
+    50
+  ],
+  "signature": {
+    "spell": "hazennstuff:scorching_slash",
+    "delay": [
+      800,
+      1000
+    ],
+    "level": [
+      1,
+      1
+    ]
+  },
+  "weights": {
+    "apprenticecodex:combustion_jet": 1,
+    "hazennstuff:nights_edge_strike": 1,
+    "hazennstuff:umbrashift_barrage": 3,
+    "irons_spellbooks:burning_dash": 3,
+    "irons_spellbooks:firebolt": 2,
+    "somakespells:fire_blast": 2
+  }
+}

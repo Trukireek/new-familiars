@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:tidecaller_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_tidecaller"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_tidecaller.desc"
+    }
+  },
+  "criteria": {
+    "tame_tidecaller": {
+      "trigger": "new_familiars:tidecaller_taming"
+    }
+  }
+}

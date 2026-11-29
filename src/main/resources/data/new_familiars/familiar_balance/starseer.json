@@ -1,0 +1,25 @@
+{
+  "cast_interval": [
+    30,
+    40
+  ],
+  "signature": {
+    "spell": "hazennstuff:endraconic_meteor",
+    "delay": [
+      400,
+      500
+    ],
+    "level": [
+      1,
+      2
+    ]
+  },
+  "weights": {
+    "apprenticecodex:lock_on_ray": 2,
+    "hazennstuff:cosmic_bolt": 3,
+    "hazennstuff:moonkissed": 2,
+    "hazennstuff:shooting_star": 3,
+    "irons_spellbooks:fortify": 1,
+    "irons_spellbooks:sunbeam": 1
+  }
+}

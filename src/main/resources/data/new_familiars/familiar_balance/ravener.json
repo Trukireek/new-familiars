@@ -1,0 +1,25 @@
+{
+  "cast_interval": [
+    40,
+    50
+  ],
+  "signature": {
+    "spell": "discerning_the_eldritch:ravenous_revenant",
+    "delay": [
+      160,
+      300
+    ],
+    "level": [
+      1,
+      1
+    ]
+  },
+  "weights": {
+    "discerning_the_eldritch:vein_ripper": 1,
+    "irons_spellbooks:blood_needles": 2,
+    "irons_spellbooks:blood_slash": 1,
+    "irons_spellbooks:blood_step": 3,
+    "irons_spellbooks:devour": 3,
+    "irons_spellbooks:ray_of_siphoning": 2
+  }
+}

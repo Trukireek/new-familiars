@@ -1,0 +1,24 @@
+{
+  "cast_interval": [
+    30,
+    40
+  ],
+  "signature": {
+    "spell": "hazennstuff:call_forth_terraprisma",
+    "delay": [
+      2000,
+      3000
+    ],
+    "level": [
+      1,
+      2
+    ]
+  },
+  "weights": {
+    "hazennstuff:spectral_axe": 2,
+    "hazennstuff:syringe_barrage": 1,
+    "hazennstuff:terraprismic_barrage": 2,
+    "irons_spellbooks:fang_ward": 2,
+    "somakespells:resonant_pulse": 2
+  }
+}

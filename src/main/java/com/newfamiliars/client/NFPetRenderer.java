@@ -49,6 +49,14 @@ public class NFPetRenderer<T extends AbstractSpellCastingPet> extends HumanoidRe
         this.addRenderLayer(new FamiliarHatLayer<>(this));
     }
 
+    /** Cosmetic weapon slot on the left_weapon bone: the same placement Alshanex's Archmage/Mage/Summoner use. */
+    public NFPetRenderer<T> withWeapon() {
+        this.addRenderLayer(new net.alshanex.familiarslib.render.FamiliarCosmeticLayer<>(this).weapon(
+                net.alshanex.familiarslib.render.FamiliarCosmeticLayer.Placement.on("left_weapon").offset(0.0F, -2.0F, 0.0F)
+                        .rotation(270.0F, 0.0F, 0.0F).scale(1.8F).hideBone()));
+        return this;
+    }
+
     /** Flying-melee familiars hover above their hitbox, like the Dragoon. */
     public NFPetRenderer<T> withFlyingOffset(double offset) {
         this.flyingOffset = offset;

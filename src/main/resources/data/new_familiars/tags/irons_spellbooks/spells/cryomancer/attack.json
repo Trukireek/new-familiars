@@ -10,6 +10,10 @@
       "required": false
     },
     "irons_spellbooks:cone_of_cold",
-    "irons_spellbooks:ice_spikes"
+    "irons_spellbooks:ice_spikes",
+    {
+      "id": "hazennstuff:ice_arrow",
+      "required": false
+    }
   ]
 }

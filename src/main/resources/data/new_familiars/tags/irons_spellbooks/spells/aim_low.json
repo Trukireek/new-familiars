@@ -1,0 +1,77 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "apprenticecodex:frost_rune",
+      "required": false
+    },
+    {
+      "id": "apprenticecodex:lunar_aim",
+      "required": false
+    },
+    {
+      "id": "gtbcs_geomancy_plus:eroding_boulder",
+      "required": false
+    },
+    {
+      "id": "hazennstuff:endraconic_meteor",
+      "required": false
+    },
+    {
+      "id": "hazennstuff:water_bolt",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:guiding_bolt",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:magic_missile",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:shockwave",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:sonic_boom",
+      "required": false
+    },
+    {
+      "id": "somakespells:crimson_marionette",
+      "required": false
+    },
+    {
+      "id": "somakespells:firestorm_vortex",
+      "required": false
+    },
+    {
+      "id": "somakespells:funeral_bloom",
+      "required": false
+    },
+    {
+      "id": "somakespells:inverted_sea",
+      "required": false
+    },
+    {
+      "id": "somakespells:jingle_bell",
+      "required": false
+    },
+    {
+      "id": "somakespells:sea_serpent_jet",
+      "required": false
+    },
+    {
+      "id": "somakespells:tsunami",
+      "required": false
+    },
+    {
+      "id": "somakespells:water_ball",
+      "required": false
+    },
+    {
+      "id": "somakespells:withered_rose_vortex",
+      "required": false
+    }
+  ]
+}

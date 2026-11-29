@@ -1,0 +1,26 @@
+{
+  "cast_interval": [
+    30,
+    40
+  ],
+  "signature": {
+    "spell": "somakespells:tsunami",
+    "delay": [
+      800,
+      1000
+    ],
+    "level": [
+      1,
+      1
+    ]
+  },
+  "weights": {
+    "irons_spellbooks:cone_of_cold": 1,
+    "irons_spellbooks:frostwave": 2,
+    "irons_spellbooks:icicle": 2,
+    "somakespells:sea_serpent_jet": 2,
+    "somakespells:submerge": 2,
+    "somakespells:water_ball": 2,
+    "somakespells:water_spear": 2
+  }
+}

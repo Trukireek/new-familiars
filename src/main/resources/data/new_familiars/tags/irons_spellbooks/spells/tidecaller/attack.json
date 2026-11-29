@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "somakespells:water_ball",
+      "required": false
+    },
+    {
+      "id": "somakespells:water_spear",
+      "required": false
+    },
+    {
+      "id": "somakespells:sea_serpent_jet",
+      "required": false
+    },
+    "irons_spellbooks:icicle",
+    "irons_spellbooks:cone_of_cold"
+  ]
+}

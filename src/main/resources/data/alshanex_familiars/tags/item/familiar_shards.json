@@ -48,6 +48,70 @@
     {
       "id": "new_familiars:rimeblood_shard",
       "required": false
+    },
+    {
+      "id": "new_familiars:tidecaller_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:anchorbound_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:wellspring_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:bilgewight_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:reefgunner_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:tempest_eel_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:starseer_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:frostcomet_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:prism_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:glowcap_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:cinderstep_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:hollow_jester_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:penitent_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:ravener_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:signal_wraith_shard",
+      "required": false
+    },
+    {
+      "id": "new_familiars:jade_duelist_shard",
+      "required": false
     }
   ]
 }

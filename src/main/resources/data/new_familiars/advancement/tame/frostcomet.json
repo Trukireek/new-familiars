@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:frostcomet_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_frostcomet"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_frostcomet.desc"
+    }
+  },
+  "criteria": {
+    "tame_frostcomet": {
+      "trigger": "new_familiars:frostcomet_taming"
+    }
+  }
+}

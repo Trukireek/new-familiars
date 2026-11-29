@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hazennstuff:umbrashift_barrage",
+      "required": false
+    },
+    {
+      "id": "somakespells:fire_blast",
+      "required": false
+    },
+    "irons_spellbooks:firebolt",
+    {
+      "id": "apprenticecodex:combustion_jet",
+      "required": false
+    },
+    {
+      "id": "hazennstuff:nights_edge_strike",
+      "required": false
+    }
+  ]
+}

@@ -48,6 +48,70 @@
     {
       "id": "new_familiars:rimeblood_trinket",
       "required": false
+    },
+    {
+      "id": "new_familiars:tidecaller_trinket",
+      "required": false
+    },
+    {
+      "id": "new_familiars:anchorbound_trinket",
+      "required": false
+    },
+    {
+      "id": "new_familiars:wellspring_trinket",
+      "required": false
+    },
+    {
+      "id": "new_familiars:bilgewight_trinket",
+      "required": false
+    },
+    {
+      "id": "new_familiars:reefgunner_trinket",
+      "required": false
+    },
+    {
+      "id": "new_familiars:tempest_eel_trinket",
+      "required": false
+    },
+    {
+      "id": "new_familiars:starseer_trinket",
+      "required": false
+    },
+    {
+      "id": "new_familiars:frostcomet_trinket",
+      "required": false
+    },
+    {
+      "id": "new_familiars:prism_trinket",
+      "required": false
+    },
+    {
+      "id": "new_familiars:glowcap_trinket",
+      "required": false
+    },
+    {
+      "id": "new_familiars:cinderstep_trinket",
+      "required": false
+    },
+    {
+      "id": "new_familiars:hollow_jester_trinket",
+      "required": false
+    },
+    {
+      "id": "new_familiars:penitent_trinket",
+      "required": false
+    },
+    {
+      "id": "new_familiars:ravener_trinket",
+      "required": false
+    },
+    {
+      "id": "new_familiars:signal_wraith_trinket",
+      "required": false
+    },
+    {
+      "id": "new_familiars:jade_duelist_trinket",
+      "required": false
     }
   ]
 }

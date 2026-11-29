@@ -3,6 +3,7 @@ package com.newfamiliars.entity;
 import com.newfamiliars.registry.NFItems;
 import com.newfamiliars.registry.NFTriggers;
 import com.newfamiliars.util.NFColorData;
+import com.newfamiliars.util.NFBalance;
 import com.newfamiliars.util.NFTags;
 import com.newfamiliars.util.PetHelper;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
@@ -42,6 +43,8 @@ import java.util.List;
 
 /** Riftwalker: Lightning + Ender, Assassin, flying-melee (built like the Dragoon). */
 public class RiftwalkerPetEntity extends AbstractFlyingMeleeSpellCastingPet {
+    /** Signature spell: cast once per summon, like Alshanex's familiars' signature spells. */
+    public static final String SIGNATURE_SPELL = "discerning_the_eldritch:esoteric_edge";
     public static final String NAME = "riftwalker_pet";
 
     public RiftwalkerPetEntity(EntityType<? extends AbstractFlyingMeleeSpellCastingPet> type, Level level) {
@@ -59,7 +62,8 @@ public class RiftwalkerPetEntity extends AbstractFlyingMeleeSpellCastingPet {
     @Override
     protected WizardAttackGoal createAttackGoal(float min, float max) {
         NFTags.SpellSet s = NFTags.RIFTWALKER;
-        return new com.newfamiliars.entity.goal.DefensiveSkirmisherAttackGoal<>(this, 1.25F, 40, 50)
+        NFBalance.Entry b = PetHelper.balance(s);
+        return new com.newfamiliars.entity.goal.DefensiveSkirmisherAttackGoal<>(this, 1.25F, b.interval()[0], b.interval()[1])
                 .setGapCloserSpell(SpellRegistry.SHADOW_SLASH.get(), (int) max)
                 .setGapCloserDistance(3.0)
                 .setPreferredDistance(6.0F)
@@ -76,7 +80,14 @@ public class RiftwalkerPetEntity extends AbstractFlyingMeleeSpellCastingPet {
                 .setMeleeMovespeedModifier(1.5F)
                 .setSpells(PetHelper.attack(s), PetHelper.defense(s), PetHelper.movement(s), PetHelper.support(s))
                 .setIsFlying()
+                .setSingleUseSpell(PetHelper.spell(SIGNATURE_SPELL), b.signatureDelay()[0], b.signatureDelay()[1], b.signatureLevel()[0], b.signatureLevel()[1])
                 .setSpellQuality(min, max);
+    }
+
+    /** Weapon cosmetic slot, like Alshanex's Archmage/Mage/Summoner (rendered on the left_weapon bone). */
+    @Override
+    public boolean canHoldCosmeticWeapon() {
+        return true;
     }
 
     /** Helmet cosmetic slot, like Alshanex's familiars (rendered on the armorBipedHead bone). */
@@ -165,7 +176,7 @@ public class RiftwalkerPetEntity extends AbstractFlyingMeleeSpellCastingPet {
 
     @Override
     public List<AbstractSpell> getCompendiumSpells() {
-        return PetHelper.compendiumSpells(NFTags.RIFTWALKER, List.of(SpellRegistry.SHADOW_SLASH.get()));
+        return PetHelper.compendiumSpells(NFTags.RIFTWALKER, List.of(SpellRegistry.SHADOW_SLASH.get(), PetHelper.spell(SIGNATURE_SPELL)));
     }
 
     @Override

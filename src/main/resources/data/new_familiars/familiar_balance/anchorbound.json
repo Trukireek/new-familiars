@@ -1,0 +1,23 @@
+{
+  "cast_interval": [
+    40,
+    50
+  ],
+  "signature": {
+    "spell": "somakespells:sea_serpent",
+    "delay": [
+      400,
+      500
+    ],
+    "level": [
+      1,
+      2
+    ]
+  },
+  "weights": {
+    "irons_spellbooks:magic_arrow": 2,
+    "irons_spellbooks:magic_missile": 3,
+    "somakespells:sea_serpent_jet": 1,
+    "somakespells:tidal_grasp": 3
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "cast_interval": [
+    30,
+    40
+  ],
+  "signature": {
+    "spell": "apprenticecodex:frost_rune",
+    "delay": [
+      400,
+      500
+    ],
+    "level": [
+      1,
+      2
+    ]
+  },
+  "weights": {
+    "apprenticecodex:lunar_aim": 1,
+    "hazennstuff:cosmic_bolt": 3,
+    "hazennstuff:ice_arrow": 2,
+    "hazennstuff:shooting_star": 2,
+    "irons_spellbooks:ice_block": 1,
+    "irons_spellbooks:icicle": 2
+  }
+}

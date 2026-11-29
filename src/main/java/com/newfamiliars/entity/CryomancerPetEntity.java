@@ -2,6 +2,7 @@ package com.newfamiliars.entity;
 
 import com.newfamiliars.registry.NFItems;
 import com.newfamiliars.registry.NFTriggers;
+import com.newfamiliars.util.NFBalance;
 import com.newfamiliars.util.NFTags;
 import com.newfamiliars.util.PetHelper;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
@@ -46,13 +47,14 @@ public class CryomancerPetEntity extends AbstractFlyingSpellCastingPet {
     @Override
     protected WizardAttackGoal createAttackGoal(float min, float max) {
         NFTags.SpellSet s = NFTags.CRYOMANCER;
-        return new com.newfamiliars.entity.goal.DefensiveFlyingWizardAttackGoal(this, 1.0, 40, 60)
+        NFBalance.Entry b = PetHelper.balance(s);
+        return new com.newfamiliars.entity.goal.DefensiveFlyingWizardAttackGoal(this, 1.0, b.interval()[0], b.interval()[1])
                 .setPreferredHeight(4.0F)
                 .setCombatRanges(5.0F, 7.0F, 10.0F)
                 .setThreatAwarenessRadius(10.0F)
                 .setSpells(PetHelper.attack(s), PetHelper.defense(s), PetHelper.movement(s), PetHelper.support(s))
                 .setIsFlying()
-                .setSingleUseSpell(PetHelper.spell(SIGNATURE_SPELL), 400, 500, 1, 3)
+                .setSingleUseSpell(PetHelper.spell(SIGNATURE_SPELL), b.signatureDelay()[0], b.signatureDelay()[1], b.signatureLevel()[0], b.signatureLevel()[1])
                 .setAllowFleeing(true)
                 .setSpellQuality(min, max);
     }

@@ -48,6 +48,70 @@
     {
       "id": "new_familiars:rimeblood_pet",
       "required": false
+    },
+    {
+      "id": "new_familiars:tidecaller_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:anchorbound_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:wellspring_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:bilgewight_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:reefgunner_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:tempest_eel_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:starseer_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:frostcomet_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:prism_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:glowcap_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:cinderstep_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:hollow_jester_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:penitent_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:ravener_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:signal_wraith_pet",
+      "required": false
+    },
+    {
+      "id": "new_familiars:jade_duelist_pet",
+      "required": false
     }
   ]
 }

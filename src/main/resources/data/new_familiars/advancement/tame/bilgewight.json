@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:bilgewight_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_bilgewight"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_bilgewight.desc"
+    }
+  },
+  "criteria": {
+    "tame_bilgewight": {
+      "trigger": "new_familiars:bilgewight_taming"
+    }
+  }
+}

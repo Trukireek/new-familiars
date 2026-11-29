@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:tempest_eel_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_tempest_eel"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_tempest_eel.desc"
+    }
+  },
+  "criteria": {
+    "tame_tempest_eel": {
+      "trigger": "new_familiars:tempest_eel_taming"
+    }
+  }
+}

@@ -4,10 +4,6 @@
     {
       "id": "gtbcs_geomancy_plus:petrivise",
       "required": false
-    },
-    {
-      "id": "gtbcs_geomancy_plus:pillar_of_the_resounding_earth",
-      "required": false
     }
   ]
 }

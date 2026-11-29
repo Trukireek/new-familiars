@@ -6,6 +6,9 @@
     "irons_spellbooks:acid_orb",
     "irons_spellbooks:sculk_tentacles",
     "irons_spellbooks:eldritch_blast",
-    "hazennstuff:thorn_chakram"
+    {
+      "id": "hazennstuff:thorn_chakram",
+      "required": false
+    }
   ]
 }

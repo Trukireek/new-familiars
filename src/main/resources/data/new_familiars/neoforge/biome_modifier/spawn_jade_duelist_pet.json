@@ -1,0 +1,5 @@
+{
+  "type": "new_familiars:configured_spawns",
+  "biomes": "#new_familiars:jade_duelist_pet_spawns_in",
+  "entity": "new_familiars:jade_duelist_pet"
+}

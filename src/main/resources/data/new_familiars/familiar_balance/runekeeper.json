@@ -1,0 +1,26 @@
+{
+  "cast_interval": [
+    30,
+    40
+  ],
+  "signature": {
+    "spell": "apprenticecodex:heavenly_fist",
+    "delay": [
+      400,
+      500
+    ],
+    "level": [
+      1,
+      1
+    ]
+  },
+  "weights": {
+    "discerning_the_eldritch:guardians_gaze": 2,
+    "gtbcs_geomancy_plus:dripstone_bolt": 3,
+    "gtbcs_geomancy_plus:geo_conductor": 1,
+    "gtbcs_geomancy_plus:petrivise": 1,
+    "gtbcs_geomancy_plus:pillar_of_the_resounding_earth": 1,
+    "irons_spellbooks:fang_strike": 2,
+    "irons_spellbooks:fang_ward": 3
+  }
+}

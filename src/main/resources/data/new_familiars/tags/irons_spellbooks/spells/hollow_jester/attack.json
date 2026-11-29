@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hazennstuff:arcane_cards",
+      "required": false
+    },
+    {
+      "id": "somakespells:resonant_pulse",
+      "required": false
+    },
+    "irons_spellbooks:firecracker",
+    "irons_spellbooks:fang_strike"
+  ]
+}

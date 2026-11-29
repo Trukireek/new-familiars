@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:wellspring_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_wellspring"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_wellspring.desc"
+    }
+  },
+  "criteria": {
+    "tame_wellspring": {
+      "trigger": "new_familiars:wellspring_taming"
+    }
+  }
+}

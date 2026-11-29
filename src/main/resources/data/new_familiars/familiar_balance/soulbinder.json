@@ -1,0 +1,27 @@
+{
+  "cast_interval": [
+    40,
+    60
+  ],
+  "signature": {
+    "spell": "somakespells:crimson_marionette",
+    "delay": [
+      160,
+      300
+    ],
+    "level": [
+      2,
+      2
+    ]
+  },
+  "weights": {
+    "irons_spellbooks:blood_needles": 2,
+    "irons_spellbooks:blood_step": 3,
+    "irons_spellbooks:devour": 3,
+    "irons_spellbooks:eldritch_blast": 2,
+    "irons_spellbooks:heartstop": 1,
+    "irons_spellbooks:ray_of_siphoning": 2,
+    "irons_spellbooks:sculk_tentacles": 1,
+    "irons_spellbooks:sonic_boom": 1
+  }
+}

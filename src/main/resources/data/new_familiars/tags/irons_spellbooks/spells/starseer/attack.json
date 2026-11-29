@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hazennstuff:cosmic_bolt",
+      "required": false
+    },
+    {
+      "id": "hazennstuff:shooting_star",
+      "required": false
+    },
+    {
+      "id": "apprenticecodex:lock_on_ray",
+      "required": false
+    },
+    "irons_spellbooks:sunbeam"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:cinderstep_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_cinderstep"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_cinderstep.desc"
+    }
+  },
+  "criteria": {
+    "tame_cinderstep": {
+      "trigger": "new_familiars:cinderstep_taming"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "cast_interval": [
+    30,
+    40
+  ],
+  "signature": {
+    "spell": "somakespells:sovereign_armory",
+    "delay": [
+      1400,
+      1800
+    ],
+    "level": [
+      1,
+      2
+    ]
+  },
+  "weights": {
+    "irons_spellbooks:guiding_bolt": 2,
+    "irons_spellbooks:gust": 3,
+    "irons_spellbooks:haste": 1,
+    "irons_spellbooks:wisp": 2,
+    "wind_spellbooks:wind_blade": 1
+  }
+}

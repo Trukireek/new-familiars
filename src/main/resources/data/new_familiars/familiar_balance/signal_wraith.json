@@ -1,0 +1,26 @@
+{
+  "cast_interval": [
+    40,
+    60
+  ],
+  "signature": {
+    "spell": "hazennstuff:soul_seekers",
+    "delay": [
+      400,
+      500
+    ],
+    "level": [
+      1,
+      2
+    ]
+  },
+  "weights": {
+    "discerning_the_eldritch:silence": 1,
+    "irons_spellbooks:chain_lightning": 2,
+    "irons_spellbooks:charge": 2,
+    "irons_spellbooks:eldritch_blast": 3,
+    "irons_spellbooks:electrocute": 1,
+    "irons_spellbooks:sonic_boom": 2,
+    "somakespells:lightning_spear": 3
+  }
+}

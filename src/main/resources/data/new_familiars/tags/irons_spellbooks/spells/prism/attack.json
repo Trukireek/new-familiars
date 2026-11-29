@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hazennstuff:syringe_barrage",
+      "required": false
+    },
+    {
+      "id": "hazennstuff:terraprismic_barrage",
+      "required": false
+    },
+    {
+      "id": "hazennstuff:spectral_axe",
+      "required": false
+    },
+    {
+      "id": "somakespells:resonant_pulse",
+      "required": false
+    }
+  ]
+}

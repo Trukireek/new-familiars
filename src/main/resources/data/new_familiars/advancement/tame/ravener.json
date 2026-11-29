@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:ravener_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_ravener"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_ravener.desc"
+    }
+  },
+  "criteria": {
+    "tame_ravener": {
+      "trigger": "new_familiars:ravener_taming"
+    }
+  }
+}

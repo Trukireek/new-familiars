@@ -4,6 +4,9 @@
     "irons_spellbooks:chain_lightning",
     "irons_spellbooks:electrocute",
     "irons_spellbooks:shadow_slash",
-    "somakespells:lightning_cut"
+    {
+      "id": "somakespells:lightning_spear",
+      "required": false
+    }
   ]
 }

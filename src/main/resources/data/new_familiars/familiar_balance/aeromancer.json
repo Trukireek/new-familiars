@@ -1,0 +1,28 @@
+{
+  "cast_interval": [
+    30,
+    40
+  ],
+  "signature": {
+    "spell": "somakespells:storm_aura",
+    "delay": [
+      800,
+      1000
+    ],
+    "level": [
+      1,
+      1
+    ]
+  },
+  "weights": {
+    "apprenticecodex:feather_rush": 3,
+    "irons_spellbooks:evasion": 1,
+    "irons_spellbooks:gust": 3,
+    "irons_spellbooks:slow": 1,
+    "wind_spellbooks:iron_slash": 2,
+    "wind_spellbooks:tailwind": 2,
+    "wind_spellbooks:tornado": 1,
+    "wind_spellbooks:wind_blade": 2,
+    "wind_spellbooks:wind_jump": 3
+  }
+}

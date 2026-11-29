@@ -1,0 +1,25 @@
+{
+  "cast_interval": [
+    30,
+    40
+  ],
+  "signature": {
+    "spell": "somakespells:jingle_bell",
+    "delay": [
+      800,
+      1000
+    ],
+    "level": [
+      1,
+      1
+    ]
+  },
+  "weights": {
+    "hazennstuff:arcane_cards": 2,
+    "irons_spellbooks:fang_strike": 2,
+    "irons_spellbooks:firecracker": 2,
+    "irons_spellbooks:invisibility": 2,
+    "irons_spellbooks:slow": 1,
+    "somakespells:resonant_pulse": 3
+  }
+}

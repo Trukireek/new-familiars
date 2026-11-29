@@ -1,6 +1,7 @@
 package com.newfamiliars.registry;
 
 import com.newfamiliars.NewFamiliarsMod;
+import com.newfamiliars.entity.*;
 import com.newfamiliars.entity.AeromancerPetEntity;
 import com.newfamiliars.entity.BlightweaverPetEntity;
 import com.newfamiliars.entity.CryomancerPetEntity;
@@ -41,6 +42,40 @@ public class NFEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<RimebloodPetEntity>> RIMEBLOOD_PET =
             pet("rimeblood_pet", RimebloodPetEntity::new, MobCategory.CREATURE);
 
+    // GEN-BEGIN entities
+    public static final DeferredHolder<EntityType<?>, EntityType<TidecallerPetEntity>> TIDECALLER_PET =
+        pet("tidecaller_pet", TidecallerPetEntity::new, MobCategory.MONSTER);
+    public static final DeferredHolder<EntityType<?>, EntityType<AnchorboundPetEntity>> ANCHORBOUND_PET =
+        pet("anchorbound_pet", AnchorboundPetEntity::new, MobCategory.MONSTER);
+    public static final DeferredHolder<EntityType<?>, EntityType<WellspringPetEntity>> WELLSPRING_PET =
+        pet("wellspring_pet", WellspringPetEntity::new, MobCategory.MONSTER);
+    public static final DeferredHolder<EntityType<?>, EntityType<BilgewightPetEntity>> BILGEWIGHT_PET =
+        pet("bilgewight_pet", BilgewightPetEntity::new, MobCategory.MONSTER);
+    public static final DeferredHolder<EntityType<?>, EntityType<ReefgunnerPetEntity>> REEFGUNNER_PET =
+        pet("reefgunner_pet", ReefgunnerPetEntity::new, MobCategory.MONSTER);
+    public static final DeferredHolder<EntityType<?>, EntityType<TempestEelPetEntity>> TEMPEST_EEL_PET =
+        pet("tempest_eel_pet", TempestEelPetEntity::new, MobCategory.MONSTER);
+    public static final DeferredHolder<EntityType<?>, EntityType<StarseerPetEntity>> STARSEER_PET =
+        pet("starseer_pet", StarseerPetEntity::new, MobCategory.MONSTER);
+    public static final DeferredHolder<EntityType<?>, EntityType<FrostcometPetEntity>> FROSTCOMET_PET =
+        pet("frostcomet_pet", FrostcometPetEntity::new, MobCategory.MONSTER);
+    public static final DeferredHolder<EntityType<?>, EntityType<PrismPetEntity>> PRISM_PET =
+        pet("prism_pet", PrismPetEntity::new, MobCategory.MONSTER);
+    public static final DeferredHolder<EntityType<?>, EntityType<GlowcapPetEntity>> GLOWCAP_PET =
+        pet("glowcap_pet", GlowcapPetEntity::new, MobCategory.MONSTER);
+    public static final DeferredHolder<EntityType<?>, EntityType<CinderstepPetEntity>> CINDERSTEP_PET =
+        pet("cinderstep_pet", CinderstepPetEntity::new, MobCategory.MONSTER);
+    public static final DeferredHolder<EntityType<?>, EntityType<HollowJesterPetEntity>> HOLLOW_JESTER_PET =
+        pet("hollow_jester_pet", HollowJesterPetEntity::new, MobCategory.MONSTER);
+    public static final DeferredHolder<EntityType<?>, EntityType<PenitentPetEntity>> PENITENT_PET =
+        pet("penitent_pet", PenitentPetEntity::new, MobCategory.MONSTER);
+    public static final DeferredHolder<EntityType<?>, EntityType<RavenerPetEntity>> RAVENER_PET =
+        pet("ravener_pet", RavenerPetEntity::new, MobCategory.MONSTER);
+    public static final DeferredHolder<EntityType<?>, EntityType<SignalWraithPetEntity>> SIGNAL_WRAITH_PET =
+        pet("signal_wraith_pet", SignalWraithPetEntity::new, MobCategory.MONSTER);
+    public static final DeferredHolder<EntityType<?>, EntityType<JadeDuelistPetEntity>> JADE_DUELIST_PET =
+        pet("jade_duelist_pet", JadeDuelistPetEntity::new, MobCategory.MONSTER);
+// GEN-END entities
     // Wind Spellbooks
     public static final DeferredHolder<EntityType<?>, EntityType<AeromancerPetEntity>> AEROMANCER_PET;
     public static final DeferredHolder<EntityType<?>, EntityType<StormcallerPetEntity>> STORMCALLER_PET;

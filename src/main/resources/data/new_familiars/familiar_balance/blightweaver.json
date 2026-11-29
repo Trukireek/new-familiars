@@ -1,0 +1,27 @@
+{
+  "cast_interval": [
+    60,
+    100
+  ],
+  "signature": {
+    "spell": "somakespells:funeral_bloom",
+    "delay": [
+      400,
+      500
+    ],
+    "level": [
+      1,
+      2
+    ]
+  },
+  "weights": {
+    "hazennstuff:thorn_chakram": 3,
+    "irons_spellbooks:acid_orb": 2,
+    "irons_spellbooks:blight": 1,
+    "irons_spellbooks:eldritch_blast": 3,
+    "irons_spellbooks:poison_breath": 2,
+    "irons_spellbooks:poison_splash": 2,
+    "irons_spellbooks:sculk_tentacles": 1,
+    "irons_spellbooks:slow": 1
+  }
+}

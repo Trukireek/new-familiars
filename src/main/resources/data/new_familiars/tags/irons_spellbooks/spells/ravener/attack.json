@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "irons_spellbooks:blood_slash",
+    "irons_spellbooks:blood_needles",
+    "irons_spellbooks:devour",
+    {
+      "id": "discerning_the_eldritch:vein_ripper",
+      "required": false
+    },
+    "irons_spellbooks:ray_of_siphoning"
+  ]
+}

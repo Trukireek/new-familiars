@@ -4,6 +4,7 @@ import com.newfamiliars.registry.NFEffects;
 import com.newfamiliars.registry.NFItems;
 import com.newfamiliars.registry.NFTriggers;
 import com.newfamiliars.util.NFColorData;
+import com.newfamiliars.util.NFBalance;
 import com.newfamiliars.util.NFTags;
 import com.newfamiliars.util.PetHelper;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
@@ -31,6 +32,8 @@ import java.util.List;
 
 /** Geomancer: Geo, Defense / Crowd Control, ground. Requires Geomancy Plus. */
 public class GeomancerPetEntity extends AbstractTerrestrianSpellCastingPet {
+    /** Signature spell: cast once per summon, like Alshanex's familiars' signature spells. */
+    public static final String SIGNATURE_SPELL = "gtbcs_geomancy_plus:pillar_of_the_resounding_earth";
     public static final String NAME = "geomancer_pet";
 
     public GeomancerPetEntity(EntityType<? extends AbstractTerrestrianSpellCastingPet> type, Level level) {
@@ -49,10 +52,18 @@ public class GeomancerPetEntity extends AbstractTerrestrianSpellCastingPet {
     @Override
     protected WizardAttackGoal createAttackGoal(float min, float max) {
         NFTags.SpellSet s = NFTags.GEOMANCER;
-        return new com.newfamiliars.entity.goal.DefensiveWizardAttackGoal(this, 1.25, 50, 75)
+        NFBalance.Entry b = PetHelper.balance(s);
+        return new com.newfamiliars.entity.goal.DefensiveWizardAttackGoal(this, 1.25, b.interval()[0], b.interval()[1])
                 .setSpells(PetHelper.attack(s), PetHelper.defense(s), PetHelper.movement(s), PetHelper.support(s))
                 .setAllowFleeing(true)
+                .setSingleUseSpell(PetHelper.spell(SIGNATURE_SPELL), b.signatureDelay()[0], b.signatureDelay()[1], b.signatureLevel()[0], b.signatureLevel()[1])
                 .setSpellQuality(min, max);
+    }
+
+    /** Weapon cosmetic slot, like Alshanex's Archmage/Mage/Summoner (rendered on the left_weapon bone). */
+    @Override
+    public boolean canHoldCosmeticWeapon() {
+        return true;
     }
 
     /** Helmet cosmetic slot, like Alshanex's familiars (rendered on the armorBipedHead bone). */
@@ -122,7 +133,7 @@ public class GeomancerPetEntity extends AbstractTerrestrianSpellCastingPet {
 
     @Override
     public List<AbstractSpell> getCompendiumSpells() {
-        return PetHelper.compendiumSpells(NFTags.GEOMANCER);
+        return PetHelper.compendiumSpells(NFTags.GEOMANCER, List.of(PetHelper.spell(SIGNATURE_SPELL)));
     }
 
     @Override

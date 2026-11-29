@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "irons_spellbooks:electrocute",
+    "irons_spellbooks:chain_lightning",
+    {
+      "id": "somakespells:lightning_spear",
+      "required": false
+    },
+    "irons_spellbooks:sonic_boom",
+    "irons_spellbooks:eldritch_blast",
+    {
+      "id": "discerning_the_eldritch:silence",
+      "required": false
+    }
+  ]
+}

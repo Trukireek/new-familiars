@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "somakespells:water_ball",
+      "required": false
+    },
+    {
+      "id": "somakespells:sea_serpent_jet",
+      "required": false
+    },
+    {
+      "id": "hazennstuff:golden_shower",
+      "required": false
+    },
+    {
+      "id": "apprenticecodex:sacred_arrow",
+      "required": false
+    }
+  ]
+}

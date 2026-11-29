@@ -1,0 +1,27 @@
+{
+  "cast_interval": [
+    30,
+    40
+  ],
+  "signature": {
+    "spell": "somakespells:thunder_cloud",
+    "delay": [
+      800,
+      1000
+    ],
+    "level": [
+      1,
+      2
+    ]
+  },
+  "weights": {
+    "irons_spellbooks:ball_lightning": 2,
+    "irons_spellbooks:chain_lightning": 1,
+    "irons_spellbooks:charge": 2,
+    "irons_spellbooks:gust": 3,
+    "irons_spellbooks:shockwave": 2,
+    "irons_spellbooks:volt_strike": 2,
+    "wind_spellbooks:aeropic": 3,
+    "wind_spellbooks:tornado": 1
+  }
+}

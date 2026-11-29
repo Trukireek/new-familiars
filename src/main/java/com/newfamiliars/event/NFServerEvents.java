@@ -68,6 +68,10 @@ public class NFServerEvents {
         }
         LivingEntity victim = event.getEntity();
 
+        if (victim instanceof com.newfamiliars.entity.NFOnHit onHit && attacker != victim) {
+            onHit.onHurtBy(attacker);
+        }
+
         // Inquisitor - Retribution: exactly Molten Heart.
         if (victim instanceof InquisitorPetEntity) {
             attacker.setRemainingFireTicks(100);

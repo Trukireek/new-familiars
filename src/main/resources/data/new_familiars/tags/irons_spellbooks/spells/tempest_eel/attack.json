@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hazennstuff:water_bolt",
+      "required": false
+    },
+    {
+      "id": "hazennstuff:hydrobullet",
+      "required": false
+    },
+    {
+      "id": "somakespells:lightning_lash",
+      "required": false
+    },
+    {
+      "id": "somakespells:lightning_ball",
+      "required": false
+    },
+    "irons_spellbooks:chain_lightning",
+    "irons_spellbooks:electrocute"
+  ]
+}

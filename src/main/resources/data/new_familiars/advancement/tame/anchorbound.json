@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:anchorbound_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_anchorbound"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_anchorbound.desc"
+    }
+  },
+  "criteria": {
+    "tame_anchorbound": {
+      "trigger": "new_familiars:anchorbound_taming"
+    }
+  }
+}

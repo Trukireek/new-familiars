@@ -9,6 +9,13 @@
       "id": "wind_spellbooks:tornado",
       "required": false
     },
-    "apprenticecodex:feather_rush"
+    {
+      "id": "apprenticecodex:feather_rush",
+      "required": false
+    },
+    {
+      "id": "wind_spellbooks:iron_slash",
+      "required": false
+    }
   ]
 }

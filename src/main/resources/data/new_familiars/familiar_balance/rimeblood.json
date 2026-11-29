@@ -1,0 +1,27 @@
+{
+  "cast_interval": [
+    30,
+    40
+  ],
+  "signature": {
+    "spell": "somakespells:halberd_strike",
+    "delay": [
+      800,
+      1000
+    ],
+    "level": [
+      1,
+      2
+    ]
+  },
+  "weights": {
+    "discerning_the_eldritch:glacial_edge": 2,
+    "irons_spellbooks:blood_needles": 3,
+    "irons_spellbooks:blood_slash": 2,
+    "irons_spellbooks:blood_step": 3,
+    "irons_spellbooks:frostbite": 1,
+    "irons_spellbooks:ice_spikes": 2,
+    "irons_spellbooks:icicle": 2,
+    "irons_spellbooks:ray_of_siphoning": 3
+  }
+}

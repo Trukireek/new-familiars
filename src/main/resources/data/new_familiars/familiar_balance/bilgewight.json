@@ -1,0 +1,25 @@
+{
+  "cast_interval": [
+    40,
+    60
+  ],
+  "signature": {
+    "spell": "somakespells:summon_drowned",
+    "delay": [
+      2000,
+      3000
+    ],
+    "level": [
+      1,
+      4
+    ]
+  },
+  "weights": {
+    "irons_spellbooks:blood_needles": 3,
+    "irons_spellbooks:blood_slash": 2,
+    "irons_spellbooks:ray_of_siphoning": 2,
+    "somakespells:water_ball": 2,
+    "somakespells:water_spear": 2,
+    "somakespells:withered_rose_vortex": 1
+  }
+}

@@ -98,6 +98,40 @@ public class NFItems {
         }
     }
 
+    // GEN-BEGIN items
+    public static final DeferredHolder<Item, CurioBaseItem> TIDECALLER_TRINKET = trinket("tidecaller_trinket", PetHelper.attribute("somakespells", "aqua_magic_resist"), PetHelper.attribute("somakespells", "aqua_spell_power"));
+    public static final DeferredHolder<Item, CurioBaseItem> ANCHORBOUND_TRINKET = trinket("anchorbound_trinket", PetHelper.attribute("somakespells", "aqua_magic_resist"), PetHelper.attribute("somakespells", "aqua_spell_power"));
+    public static final DeferredHolder<Item, CurioBaseItem> WELLSPRING_TRINKET = trinket("wellspring_trinket", PetHelper.attribute("somakespells", "aqua_magic_resist"), PetHelper.attribute("somakespells", "aqua_spell_power"));
+    public static final DeferredHolder<Item, CurioBaseItem> BILGEWIGHT_TRINKET = trinket("bilgewight_trinket", PetHelper.attribute("somakespells", "aqua_magic_resist"), PetHelper.attribute("somakespells", "aqua_spell_power"));
+    public static final DeferredHolder<Item, CurioBaseItem> REEFGUNNER_TRINKET = trinket("reefgunner_trinket", PetHelper.attribute("aces_spell_utils", "hydro_magic_resist"), PetHelper.attribute("aces_spell_utils", "hydro_spell_power"));
+    public static final DeferredHolder<Item, CurioBaseItem> TEMPEST_EEL_TRINKET = trinket("tempest_eel_trinket", PetHelper.attribute("aces_spell_utils", "hydro_magic_resist"), PetHelper.attribute("aces_spell_utils", "hydro_spell_power"));
+    public static final DeferredHolder<Item, CurioBaseItem> STARSEER_TRINKET = trinket("starseer_trinket", PetHelper.attribute("hazentouvelib", "cosmic_magic_resist"), PetHelper.attribute("hazentouvelib", "cosmic_spell_power"));
+    public static final DeferredHolder<Item, CurioBaseItem> FROSTCOMET_TRINKET = trinket("frostcomet_trinket", PetHelper.attribute("hazentouvelib", "cosmic_magic_resist"), PetHelper.attribute("hazentouvelib", "cosmic_spell_power"));
+    public static final DeferredHolder<Item, CurioBaseItem> PRISM_TRINKET = trinket("prism_trinket", PetHelper.attribute("hazentouvelib", "radiance_magic_resist"), PetHelper.attribute("hazentouvelib", "radiance_spell_power"));
+    public static final DeferredHolder<Item, CurioBaseItem> GLOWCAP_TRINKET = trinket("glowcap_trinket", PetHelper.attribute("hazentouvelib", "radiance_magic_resist"), PetHelper.attribute("hazentouvelib", "radiance_spell_power"));
+    public static final DeferredHolder<Item, CurioBaseItem> CINDERSTEP_TRINKET = trinket("cinderstep_trinket", AttributeRegistry.FIRE_MAGIC_RESIST, AttributeRegistry.FIRE_SPELL_POWER);
+    public static final DeferredHolder<Item, CurioBaseItem> HOLLOW_JESTER_TRINKET = trinket("hollow_jester_trinket", PetHelper.attribute("hazentouvelib", "shadow_magic_resist"), PetHelper.attribute("hazentouvelib", "shadow_spell_power"));
+    public static final DeferredHolder<Item, CurioBaseItem> PENITENT_TRINKET = trinket("penitent_trinket", PetHelper.attribute("discerning_the_eldritch", "ritual_magic_resist"), PetHelper.attribute("discerning_the_eldritch", "ritual_spell_power"));
+    public static final DeferredHolder<Item, CurioBaseItem> RAVENER_TRINKET = trinket("ravener_trinket", PetHelper.attribute("discerning_the_eldritch", "ritual_magic_resist"), PetHelper.attribute("discerning_the_eldritch", "ritual_spell_power"));
+    public static final DeferredHolder<Item, CurioBaseItem> SIGNAL_WRAITH_TRINKET = trinket("signal_wraith_trinket", AttributeRegistry.LIGHTNING_MAGIC_RESIST, AttributeRegistry.LIGHTNING_SPELL_POWER);
+    public static final DeferredHolder<Item, CurioBaseItem> JADE_DUELIST_TRINKET = trinket("jade_duelist_trinket", AttributeRegistry.ICE_MAGIC_RESIST, AttributeRegistry.ICE_SPELL_POWER);
+    public static final DeferredHolder<Item, Item> TIDECALLER_SHARD = shard("tidecaller_shard", NFEntities.TIDECALLER_PET);
+    public static final DeferredHolder<Item, Item> ANCHORBOUND_SHARD = shard("anchorbound_shard", NFEntities.ANCHORBOUND_PET);
+    public static final DeferredHolder<Item, Item> WELLSPRING_SHARD = shard("wellspring_shard", NFEntities.WELLSPRING_PET);
+    public static final DeferredHolder<Item, Item> BILGEWIGHT_SHARD = shard("bilgewight_shard", NFEntities.BILGEWIGHT_PET);
+    public static final DeferredHolder<Item, Item> REEFGUNNER_SHARD = shard("reefgunner_shard", NFEntities.REEFGUNNER_PET);
+    public static final DeferredHolder<Item, Item> TEMPEST_EEL_SHARD = shard("tempest_eel_shard", NFEntities.TEMPEST_EEL_PET);
+    public static final DeferredHolder<Item, Item> STARSEER_SHARD = shard("starseer_shard", NFEntities.STARSEER_PET);
+    public static final DeferredHolder<Item, Item> FROSTCOMET_SHARD = shard("frostcomet_shard", NFEntities.FROSTCOMET_PET);
+    public static final DeferredHolder<Item, Item> PRISM_SHARD = shard("prism_shard", NFEntities.PRISM_PET);
+    public static final DeferredHolder<Item, Item> GLOWCAP_SHARD = shard("glowcap_shard", NFEntities.GLOWCAP_PET);
+    public static final DeferredHolder<Item, Item> CINDERSTEP_SHARD = shard("cinderstep_shard", NFEntities.CINDERSTEP_PET);
+    public static final DeferredHolder<Item, Item> HOLLOW_JESTER_SHARD = shard("hollow_jester_shard", NFEntities.HOLLOW_JESTER_PET);
+    public static final DeferredHolder<Item, Item> PENITENT_SHARD = shard("penitent_shard", NFEntities.PENITENT_PET);
+    public static final DeferredHolder<Item, Item> RAVENER_SHARD = shard("ravener_shard", NFEntities.RAVENER_PET);
+    public static final DeferredHolder<Item, Item> SIGNAL_WRAITH_SHARD = shard("signal_wraith_shard", NFEntities.SIGNAL_WRAITH_PET);
+    public static final DeferredHolder<Item, Item> JADE_DUELIST_SHARD = shard("jade_duelist_shard", NFEntities.JADE_DUELIST_PET);
+// GEN-END items
     private static DeferredHolder<Item, CurioBaseItem> trinket(String name, Holder<Attribute> resist, Holder<Attribute> power) {
         DeferredHolder<Item, CurioBaseItem> holder = ITEMS.register(name, () -> new NFTrinket(name)
                 .withAttributes(FamiliarsCurios.FAMILIAR_TRINKET_SLOT,

@@ -1,0 +1,27 @@
+{
+  "cast_interval": [
+    30,
+    40
+  ],
+  "signature": {
+    "spell": "gtbcs_geomancy_plus:solar_beam",
+    "delay": [
+      800,
+      1000
+    ],
+    "level": [
+      1,
+      1
+    ]
+  },
+  "weights": {
+    "irons_spellbooks:burning_dash": 3,
+    "irons_spellbooks:fire_breath": 1,
+    "irons_spellbooks:fireball": 2,
+    "irons_spellbooks:firebolt": 2,
+    "irons_spellbooks:guiding_bolt": 3,
+    "irons_spellbooks:heat_surge": 2,
+    "irons_spellbooks:sunbeam": 1,
+    "irons_spellbooks:wisp": 2
+  }
+}

@@ -2,6 +2,7 @@ package com.newfamiliars.entity;
 
 import com.newfamiliars.registry.NFItems;
 import com.newfamiliars.registry.NFTriggers;
+import com.newfamiliars.util.NFBalance;
 import com.newfamiliars.util.NFTags;
 import com.newfamiliars.util.PetHelper;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
@@ -30,7 +31,7 @@ import java.util.List;
 /** Volcanist: Fire + Geo, Tank / Area Damage, ground. Requires Geomancy Plus. */
 public class VolcanistPetEntity extends AbstractTerrestrianSpellCastingPet {
     /** Signature spell: cast once per summon, like Alshanex's familiars' signature spells. */
-    public static final String SIGNATURE_SPELL = "somakespells:eruption";
+    public static final String SIGNATURE_SPELL = "somakespells:firestorm_vortex";
     public static final String NAME = "volcanist_pet";
     private int regenTimer = 0;
 
@@ -47,9 +48,10 @@ public class VolcanistPetEntity extends AbstractTerrestrianSpellCastingPet {
     @Override
     protected WizardAttackGoal createAttackGoal(float min, float max) {
         NFTags.SpellSet s = NFTags.VOLCANIST;
-        return new com.newfamiliars.entity.goal.DefensiveWizardAttackGoal(this, 1.25, 50, 75)
+        NFBalance.Entry b = PetHelper.balance(s);
+        return new com.newfamiliars.entity.goal.DefensiveWizardAttackGoal(this, 1.25, b.interval()[0], b.interval()[1])
                 .setSpells(PetHelper.attack(s), PetHelper.defense(s), PetHelper.movement(s), PetHelper.support(s))
-                .setSingleUseSpell(PetHelper.spell(SIGNATURE_SPELL), 400, 500, 1, 3)
+                .setSingleUseSpell(PetHelper.spell(SIGNATURE_SPELL), b.signatureDelay()[0], b.signatureDelay()[1], b.signatureLevel()[0], b.signatureLevel()[1])
                 .setAllowFleeing(true)
                 .setSpellQuality(min, max);
     }

@@ -5,12 +5,7 @@
       "modid": "gtbcs_geomancy_plus"
     }
   ],
-  "type": "neoforge:add_spawns",
+  "type": "new_familiars:configured_spawns",
   "biomes": "#new_familiars:volcanist_pet_spawns_in",
-  "spawners": {
-    "type": "new_familiars:volcanist_pet",
-    "maxCount": 1,
-    "minCount": 1,
-    "weight": 1
-  }
+  "entity": "new_familiars:volcanist_pet"
 }

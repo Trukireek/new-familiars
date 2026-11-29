@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:reefgunner_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_reefgunner"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_reefgunner.desc"
+    }
+  },
+  "criteria": {
+    "tame_reefgunner": {
+      "trigger": "new_familiars:reefgunner_taming"
+    }
+  }
+}

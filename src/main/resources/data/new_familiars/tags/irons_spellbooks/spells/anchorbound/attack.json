@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "somakespells:tidal_grasp",
+      "required": false
+    },
+    {
+      "id": "somakespells:sea_serpent_jet",
+      "required": false
+    },
+    "irons_spellbooks:magic_arrow",
+    "irons_spellbooks:magic_missile"
+  ]
+}

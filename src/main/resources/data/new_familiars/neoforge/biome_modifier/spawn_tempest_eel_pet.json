@@ -1,0 +1,5 @@
+{
+  "type": "new_familiars:configured_spawns",
+  "biomes": "#new_familiars:tempest_eel_pet_spawns_in",
+  "entity": "new_familiars:tempest_eel_pet"
+}

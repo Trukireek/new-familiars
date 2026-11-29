@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hazennstuff:syringe_barrage",
+      "required": false
+    },
+    "irons_spellbooks:firefly_swarm",
+    {
+      "id": "hazennstuff:shard_sword",
+      "required": false
+    },
+    "irons_spellbooks:poison_arrow",
+    "irons_spellbooks:root"
+  ]
+}

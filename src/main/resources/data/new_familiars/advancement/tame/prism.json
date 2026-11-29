@@ -1,0 +1,19 @@
+{
+  "parent": "alshanex_familiars:alshanex_familiars/tame_list",
+  "display": {
+    "icon": {
+      "id": "new_familiars:prism_trinket"
+    },
+    "title": {
+      "translate": "advancement.new_familiars.tame_prism"
+    },
+    "description": {
+      "translate": "advancement.new_familiars.tame_prism.desc"
+    }
+  },
+  "criteria": {
+    "tame_prism": {
+      "trigger": "new_familiars:prism_taming"
+    }
+  }
+}

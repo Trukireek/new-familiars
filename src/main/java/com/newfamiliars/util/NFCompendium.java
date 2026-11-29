@@ -63,6 +63,24 @@ public final class NFCompendium {
         register(NFEntities.RUNEKEEPER_PET, oneLayerBiome("rune_glow", NFColorData.RUNEKEEPER));
         register(NFEntities.SERAPH_PET, twoLayerBiome("robe", "wings", NFColorData.SERAPH));
         register(NFEntities.RIMEBLOOD_PET, defaultPalette());
+        // GEN-BEGIN compendium
+        register(NFEntities.TIDECALLER_PET, defaultPalette());
+        register(NFEntities.ANCHORBOUND_PET, defaultPalette());
+        register(NFEntities.WELLSPRING_PET, defaultPalette());
+        register(NFEntities.BILGEWIGHT_PET, defaultPalette());
+        register(NFEntities.REEFGUNNER_PET, defaultPalette());
+        register(NFEntities.TEMPEST_EEL_PET, defaultPalette());
+        register(NFEntities.STARSEER_PET, defaultPalette());
+        register(NFEntities.FROSTCOMET_PET, defaultPalette());
+        register(NFEntities.PRISM_PET, defaultPalette());
+        register(NFEntities.GLOWCAP_PET, defaultPalette());
+        register(NFEntities.CINDERSTEP_PET, defaultPalette());
+        register(NFEntities.HOLLOW_JESTER_PET, defaultPalette());
+        register(NFEntities.PENITENT_PET, defaultPalette());
+        register(NFEntities.RAVENER_PET, defaultPalette());
+        register(NFEntities.SIGNAL_WRAITH_PET, defaultPalette());
+        register(NFEntities.JADE_DUELIST_PET, defaultPalette());
+// GEN-END compendium
     }
 
     private NFCompendium() {
